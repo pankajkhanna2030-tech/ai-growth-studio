@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#070d1a" />
-  <title>AI Growth Studio V7 Ultimate</title>
+  <title>AI Growth Studio V8 Studio</title>
   <style>
     :root {
       --bg: #070d1a;
@@ -31,7 +31,7 @@
     }
     * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
     body {
-      margin: 0; padding: 14px; background: var(--bg); color: var(--text);
+      margin: 0; padding: 14px 14px 80px; background: var(--bg); color: var(--text);
       display: flex; justify-content: center; min-height: 100vh;
     }
     .container {
@@ -44,7 +44,7 @@
       flex-wrap: wrap; gap: 10px; margin-bottom: 12px;
     }
     h1 { margin: 0; font-size: 21px; color: var(--accent); display: flex; align-items: center; gap: 8px; }
-    .badge { font-size: 10px; background: linear-gradient(90deg, #38bdf8, #818cf8); color: #052e16; padding: 2px 8px; border-radius: 10px; font-weight: 800; }
+    .badge { font-size: 10px; background: linear-gradient(90deg, #38bdf8, #a78bfa); color: #052e16; padding: 2px 8px; border-radius: 10px; font-weight: 800; }
     .top-actions { display: flex; gap: 6px; flex-wrap: wrap; }
     .chip-btn {
       padding: 6px 11px; font-size: 12px; font-weight: 600; background: var(--input-bg);
@@ -59,7 +59,7 @@
     .tab-btn.active { background: var(--accent); color: #0f172a; border-color: var(--accent); }
     .tab-pane { display: none; }
     .tab-pane.active { display: block; }
-    .templates, .mood-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .templates, .mood-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
     .tpl-btn {
       padding: 5px 11px; font-size: 12px; border-radius: 20px;
       border: 1px solid var(--accent); background: transparent; color: var(--accent);
@@ -82,10 +82,11 @@
       background: var(--input-bg); color: var(--text); font-size: 13px;
     }
     textarea { min-height: 70px; resize: vertical; }
+    #resultEditor { min-height: 170px; font-family: inherit; line-height: 1.5; border-color: var(--accent); }
     .input-with-btn { display: flex; gap: 6px; }
     .icon-btn {
       padding: 0 12px; border-radius: 9px; border: 1px solid var(--border);
-      background: var(--input-bg); color: var(--text); cursor: pointer; font-size: 14px; font-weight: 600;
+      background: var(--input-bg); color: var(--text); cursor: pointer; font-size: 13px; font-weight: 600;
       white-space: nowrap;
     }
     .icon-btn:hover { border-color: var(--accent); color: var(--accent); }
@@ -95,7 +96,7 @@
     .swatches { display: flex; gap: 6px; margin-top: 6px; align-items: center; flex-wrap: wrap; }
     .swatch { width: 24px; height: 24px; border-radius: 6px; border: 1px solid var(--border); }
     .btn-primary {
-      margin-top: 16px; width: 100%; padding: 13px; border: none; border-radius: 10px;
+      margin-top: 14px; width: 100%; padding: 13px; border: none; border-radius: 10px;
       background: var(--accent); color: #0f172a; font-size: 15px; font-weight: 700; cursor: pointer;
     }
     .btn-primary:hover { background: var(--accent-hover); }
@@ -105,14 +106,14 @@
       display: flex; justify-content: space-between; align-items: center; font-size: 13px; gap: 8px;
     }
     .score-pill { padding: 3px 10px; border-radius: 12px; font-weight: 800; background: var(--success); color: #052e16; }
-    .output-grid { display: grid; grid-template-columns: 1fr 200px; gap: 16px; align-items: start; }
+    .output-grid { display: grid; grid-template-columns: 1fr 195px; gap: 16px; align-items: start; }
     pre {
       margin: 0; padding: 12px; background: var(--input-bg); border: 1px solid var(--border);
-      border-radius: 10px; white-space: pre-wrap; font-size: 13px; line-height: 1.5; color: var(--text);
+      border-radius: 10px; white-space: pre-wrap; font-size: 12.5px; line-height: 1.5; color: var(--text);
     }
     .info-card {
       padding: 10px 12px; background: var(--input-bg); border: 1px solid var(--border);
-      border-radius: 10px; font-size: 12.5px; line-height: 1.45;
+      border-radius: 10px; font-size: 12px; line-height: 1.45;
     }
     .safezone {
       width: 180px; height: 310px; border: 2px solid var(--border); border-radius: 16px;
@@ -125,7 +126,7 @@
     .sz-center { position: absolute; top: 45px; left: 8px; right: 46px; bottom: 70px; border: 1px dashed var(--success); border-radius: 8px; display: flex; align-items: center; justify-content: center; text-align: center; padding: 6px; color: #86efac; font-weight: 600; }
     .action-grid { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
     .btn-sm {
-      flex: 1 1 115px; padding: 9px 10px; border: none; border-radius: 8px;
+      flex: 1 1 110px; padding: 9px 10px; border: none; border-radius: 8px;
       font-size: 12px; font-weight: 700; cursor: pointer; text-align: center; text-decoration: none;
     }
     .btn-copy { background: var(--success); color: #052e16; }
@@ -139,14 +140,29 @@
     .qr-box img { background: #fff; padding: 8px; border-radius: 10px; max-width: 170px; }
     .history-item { padding: 10px; margin-top: 8px; background: var(--input-bg); border: 1px solid var(--border); border-radius: 8px; font-size: 12px; }
     .history-item pre { border: none; padding: 4px 0 0; color: var(--muted); max-height: 75px; overflow: hidden; }
+    .history-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; background: var(--card);
+      border-top: 1px solid var(--border); display: none; justify-content: space-around;
+      padding: 8px 4px; z-index: 99;
+    }
+    .bottom-nav button {
+      background: none; border: none; color: var(--muted); font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .bottom-nav button.active { color: var(--accent); }
+    .timer-badge { font-size: 11px; color: var(--accent); font-weight: 600; float: right; }
     footer { margin-top: 18px; text-align: center; font-size: 11.5px; color: var(--muted); }
-    @media (max-width: 720px) { .row, .row-3, .output-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 720px) {
+      .row, .row-3, .output-grid { grid-template-columns: 1fr; }
+      .tabs { display: none; }
+      .bottom-nav { display: flex; }
+    }
   </style>
 </head>
 <body>
   <div class="container">
     <div class="header">
-      <h1>AI Growth Studio <span class="badge">V7 ULTIMATE</span></h1>
+      <h1>AI Growth Studio <span class="badge">V8 STUDIO</span></h1>
       <div class="top-actions">
         <button class="chip-btn" onclick="surpriseMe()">🎲 Surprise</button>
         <button class="chip-btn" onclick="shareStudioLink(this)">🔗 Share App</button>
@@ -156,9 +172,9 @@
     </div>
 
     <div class="tabs">
-      <button class="tab-btn active" onclick="openTab('create', this)">1. Create Studio</button>
-      <button class="tab-btn" onclick="openTab('output', this)">2. Output & Safe-Zone</button>
-      <button class="tab-btn" onclick="openTab('vault', this)">3. History & Vault</button>
+      <button class="tab-btn active" data-tab="create" onclick="openTab('create')">1. Create Studio</button>
+      <button class="tab-btn" data-tab="output" onclick="openTab('output')">2. Output & Safe-Zone</button>
+      <button class="tab-btn" data-tab="vault" onclick="openTab('vault')">3. History & Projects</button>
     </div>
 
     <!-- TAB 1: CREATE -->
@@ -171,54 +187,60 @@
         <button class="tpl-btn" onclick="applyTemplate('storm')">⚡ Stormy VFX</button>
       </div>
 
-      <div class="row">
+      <div class="row-3">
         <div>
-          <label>Platform / Mode</label>
+          <label>Platform / Auto-Format</label>
           <select id="mode">
-            <option value="Google Flow (Video / Veo)">Google Flow (Video / Veo)</option>
-            <option value="Google Gemini (Image / Prompt)">Google Gemini (Image / Prompt)</option>
-            <option value="Single Video (Runway / Kling)">AI Video (Runway / Kling)</option>
-            <option value="Storyboard">3-Scene Reel Storyboard</option>
+            <option value="Google Flow (Veo)">Google Flow (Veo)</option>
+            <option value="Google Gemini (Image)">Google Gemini (Image)</option>
+            <option value="Runway / Kling (Video)">Runway / Kling (Video)</option>
           </select>
         </div>
         <div>
-          <label>Format & Beat-Sync Tempo</label>
+          <label>Project Folder</label>
+          <input type="text" id="projectFolder" placeholder="e.g., Bike Reel Series" />
+        </div>
+        <div>
+          <label>Format & Beat-Sync</label>
           <select id="beat">
-            <option value="Slow Emotional (cuts: 0-4s, 4-8s, 8-12s)">9:16 Reels — Slow Emotional</option>
-            <option value="Medium Groove (cuts: 0-2.5s, 2.5-5s, 5-8s)">9:16 Reels — Medium Beat</option>
-            <option value="Fast Beat Drop (cuts: 0-1.5s, 1.5-3s, 3-5s)">9:16 Reels — Fast Drop</option>
-            <option value="Widescreen Cinema 16:9 (24 FPS)">16:9 YouTube Cinematic</option>
+            <option value="9:16 Reels — Slow Emotional (0-4s, 4-8s, 8-12s)">9:16 Reels (Slow)</option>
+            <option value="9:16 Reels — Medium Beat (0-2.5s, 2.5-5s, 5-8s)">9:16 Reels (Medium)</option>
+            <option value="9:16 Reels — Fast Drop (0-1.5s, 1.5-3s, 3-5s)">9:16 Reels (Fast)</option>
+            <option value="16:9 YouTube Widescreen (24 FPS)">16:9 YouTube</option>
           </select>
         </div>
       </div>
 
-      <label>Main Subject & Scene (Type, click 🎙️ to speak, or ✨ Enhance)</label>
+      <label>Main Subject & Scene (Type, 🎙️ Speak, or ✨ Enhance)</label>
       <div class="input-with-btn">
         <textarea id="idea" placeholder="Example: A man riding a motorbike on a highway, cinematic hero entry..."></textarea>
-        <button class="icon-btn" onclick="enhanceIdea()" title="Auto-Enhance Idea">✨ Enhance</button>
-        <button class="icon-btn" id="micBtn" onclick="startVoice()" title="Voice Input">🎙️</button>
+        <button class="icon-btn" onclick="enhanceIdea()">✨ Enhance</button>
+        <button class="icon-btn" id="micBtn" onclick="startVoice()">🎙️</button>
       </div>
 
-      <label style="margin-top:6px; color:var(--muted); font-size:11.5px;">🇮🇳 Click Hindi Mood Chips to add cinematic English phrasing:</label>
+      <label style="margin-top:6px; color:var(--muted); font-size:11px;">Quick Swapper (Outfit / Location / Hindi Mood):</label>
       <div class="mood-chips">
-        <button class="mood-btn" onclick="addMood('drenched evening atmosphere, misty wet reflections, soft amber streetlights')">🌧️ Bheegi Shaam</button>
-        <button class="mood-btn" onclick="addMood('subtle tired yet warm smile carrying silent life responsibilities')">😊 Thaki Hui Muskaan</button>
-        <button class="mood-btn" onclick="addMood('earthy rural Indian village backdrop, warm golden dust in air')">🌾 Gaav Ki Mitti</button>
-        <button class="mood-btn" onclick="addMood('quiet midnight stillness, deep shadows, lonely glowing streetlamp')">🌙 Raat Ka Sannata</button>
+        <button class="mood-btn" onclick="addText('wearing a crisp black cotton shirt')">👕 Black Shirt</button>
+        <button class="mood-btn" onclick="addText('wearing a traditional cream kurta')">🧥 Kurta</button>
+        <button class="mood-btn" onclick="addText('wearing a rugged dark leather jacket')">🧥 Leather Jacket</button>
+        <button class="mood-btn" onclick="addText('on an open scenic highway at sunset')">🛣️ Highway</button>
+        <button class="mood-btn" onclick="addText('on a rainy city rooftop at night')">🌧️ Rooftop</button>
+        <button class="mood-btn" onclick="addText('drenched evening atmosphere, misty wet reflections, amber streetlights')">🌆 Bheegi Shaam</button>
+        <button class="mood-btn" onclick="addText('earthy rural Indian village backdrop, warm golden dust')">🌾 Gaav Ki Mitti</button>
       </div>
 
       <div class="row">
         <div>
-          <label>Hindi Dialogue / Voiceover (Optional)</label>
-          <input type="text" id="dialogue" placeholder="उदाहरण: वक़्त बदलता है, बस हौसला रखो..." />
+          <label>Hindi Dialogue / Voiceover <span class="timer-badge" id="voTimer">0 words ≈ 0s</span></label>
+          <input type="text" id="dialogue" oninput="updateVoTimer()" placeholder="उदाहरण: वक़्त बदलता है, बस हौसला रखो..." />
         </div>
         <div>
-          <label>My Character / Face Master Profile (Auto-Saved)</label>
-          <input type="text" id="masterProfile" oninput="saveProfile()" placeholder="e.g., 39yo Indian man, short beard, casual shirt" />
+          <label>My Character / Face Profile (Auto-Saved)</label>
+          <input type="text" id="masterProfile" oninput="saveProfile()" placeholder="e.g., 39yo Indian man, short beard" />
         </div>
       </div>
 
-      <div class="group-title">🎬 Motion & Pacing</div>
+      <div class="group-title">🎬 Motion, Emotion & Style</div>
       <div class="row-3">
         <div>
           <label>Camera Motion</label>
@@ -232,7 +254,7 @@
         <div>
           <label>Subject Motion</label>
           <select id="subMotion">
-            <option value="Subtle breathing, blinking, gentle wind in hair/clothes">Natural Breathing & Wind</option>
+            <option value="Subtle breathing, blinking, gentle wind in hair/clothes">Breathing & Wind</option>
             <option value="Confident walking forward toward camera">Walking Forward</option>
             <option value="Slowly turning head toward camera">Turning Head</option>
             <option value="Traditional Pranam gesture">Pranam Gesture</option>
@@ -248,7 +270,6 @@
         </div>
       </div>
 
-      <div class="group-title">❤️ Emotion, Style & Color Extractor</div>
       <div class="row-3">
         <div>
           <label>Expression & Mood</label>
@@ -269,27 +290,36 @@
           </select>
         </div>
         <div>
-          <label>Extract Palette from Photo (Optional)</label>
+          <label>Photo Palette Extractor</label>
           <input type="file" accept="image/*" onchange="extractColors(event)" />
           <div class="swatches" id="paletteBox"></div>
         </div>
       </div>
 
-      <button class="btn-primary" onclick="generatePrompt()">🚀 Generate V7 Ultimate Prompt (Ctrl + Enter)</button>
+      <div class="row">
+        <button class="btn-primary" onclick="generatePrompt(false)">🚀 Generate V8 Prompt (Ctrl+Enter)</button>
+        <button class="btn-primary" style="background:var(--warn); color:#451a03;" onclick="generatePrompt(true)">⚡ Batch: 3 Variations</button>
+      </div>
     </div>
 
     <!-- TAB 2: OUTPUT -->
     <div id="tab-output" class="tab-pane">
       <div class="score-bar">
-        <span id="doctorMsg">Prompt Doctor Score</span>
+        <span id="doctorMsg">Editable Prompt Studio</span>
         <span class="score-pill" id="scorePill">Ready</span>
       </div>
 
       <div class="output-grid">
         <div>
-          <pre id="result">Pehle "Create Studio" tab se prompt generate karein.</pre>
+          <div class="action-grid" style="margin-top:0; margin-bottom:8px;">
+            <button class="chip-btn" onclick="switchFormat('flow')">Format: Google Flow</button>
+            <button class="chip-btn" onclick="switchFormat('gemini')">Format: Gemini</button>
+            <button class="chip-btn" onclick="switchFormat('runway')">Format: Runway/Kling</button>
+            <button class="chip-btn" onclick="resetOutput()">↩️ Reset Edit</button>
+          </div>
+          <textarea id="resultEditor" placeholder="Pehle 'Create Studio' tab se prompt generate karein..."></textarea>
           <div class="action-grid">
-            <button class="btn-sm btn-copy" onclick="copyText('result', this)">📋 Copy (Ctrl+Shift+C)</button>
+            <button class="btn-sm btn-copy" onclick="copyText('resultEditor', this)">📋 Copy</button>
             <button class="btn-sm tool-gemini" onclick="copyAndOpen('https://gemini.google.com/')">✨ Copy & Open Gemini</button>
             <button class="btn-sm tool-flow" onclick="copyAndOpen('https://labs.google/fx/tools/flow')">🎬 Copy & Open Flow</button>
           </div>
@@ -301,17 +331,17 @@
           </div>
           <div class="qr-box" id="qrBox">
             <img id="qrImg" alt="QR Code" />
-            <div style="font-size:11px; color:var(--muted); margin-top:4px;">Phone camera se scan karke prompt copy karein</div>
+            <div style="font-size:11px; color:var(--muted); margin-top:4px;">Phone camera se scan karke copy karein</div>
           </div>
 
           <div class="row" style="margin-top:12px;">
             <div class="info-card">
-              <strong>🔥 3-Second Viral Hook</strong><br />
-              <span id="hookResult" style="color:var(--muted);">Generate prompt to see hook...</span>
+              <strong>🔥 3-Second Hook</strong><br />
+              <span id="hookResult" style="color:var(--muted);">Generate to view...</span>
             </div>
             <div class="info-card">
-              <strong>🎵 Suggested BGM & SFX</strong><br />
-              <span id="musicResult" style="color:var(--muted);">Generate prompt to see music vibe...</span>
+              <strong>🎵 BGM & SFX</strong><br />
+              <span id="musicResult" style="color:var(--muted);">Generate to view...</span>
             </div>
           </div>
         </div>
@@ -327,54 +357,53 @@
         </div>
       </div>
 
-      <div class="row" style="margin-top:14px;">
-        <div>
-          <label>⚖️ Before (Your Simple Idea)</label>
-          <pre id="beforeBox" style="color:var(--muted); font-size:12px;"></pre>
-        </div>
-        <div>
-          <label>📱 Auto Reels Caption & Hashtags</label>
-          <pre id="captionResult" style="font-size:12px;"></pre>
-          <button class="btn-sm btn-copy" style="margin-top:6px; width:100%;" onclick="copyText('captionResult', this)">📋 Copy Caption</button>
-        </div>
-      </div>
+      <label style="margin-top:14px;">📱 Auto Caption & Trending Hashtags</label>
+      <pre id="captionResult"></pre>
+      <button class="btn-sm btn-copy" style="margin-top:6px;" onclick="copyText('captionResult', this)">📋 Copy Caption</button>
     </div>
 
     <!-- TAB 3: VAULT -->
     <div id="tab-vault" class="tab-pane">
       <div class="row" style="margin-bottom:10px;">
-        <input type="text" id="searchVault" oninput="renderHistory()" placeholder="🔍 Search saved prompts..." />
+        <input type="text" id="searchVault" oninput="renderHistory()" placeholder="🔍 Search prompts or project folder..." />
         <select id="filterVault" onchange="renderHistory()">
-          <option value="all">Show All (Recent + Favorites)</option>
+          <option value="all">All Saved Prompts</option>
           <option value="fav">⭐ Favorites Only</option>
         </select>
       </div>
       <div class="action-grid" style="margin-top:0; margin-bottom:12px;">
-        <button class="btn-sm tool-link" onclick="exportBackup()">⬇️ Export Backup (.json)</button>
-        <button class="btn-sm tool-link" onclick="document.getElementById('importFile').click()">⬆️ Restore Backup</button>
+        <button class="btn-sm tool-link" onclick="exportBackup()">⬇️ Export (.json)</button>
+        <button class="btn-sm tool-link" onclick="document.getElementById('importFile').click()">⬆️ Restore (.json)</button>
         <button class="btn-sm btn-txt" onclick="clearHistory()">🗑️ Clear All</button>
         <input type="file" id="importFile" accept=".json" style="display:none;" onchange="importBackup(event)" />
       </div>
       <div id="historyList"></div>
     </div>
 
-    <footer><strong>AI Growth Studio V7 Ultimate</strong> • Shortcuts: Ctrl+Enter (Generate) | Ctrl+Shift+C (Copy)</footer>
+    <footer><strong>AI Growth Studio V8 Studio</strong> • Ctrl+Enter (Generate) | Ctrl+Shift+C (Copy)</footer>
   </div>
+
+  <!-- Mobile Bottom Nav -->
+  <nav class="bottom-nav">
+    <button class="active" data-tab="create" onclick="openTab('create')">✨ Create</button>
+    <button data-tab="output" onclick="openTab('output')">🎬 Output</button>
+    <button data-tab="vault" onclick="openTab('vault')">📁 Vault</button>
+  </nav>
 
   <canvas id="colorCanvas" style="display:none;"></canvas>
 
   <script>
     let currentLang = "en";
     let extractedPalette = "";
+    let lastGenerated = "";
 
     document.getElementById("masterProfile").value = localStorage.getItem("ags_profile") || "";
     function saveProfile() { localStorage.setItem("ags_profile", document.getElementById("masterProfile").value); }
 
-    function openTab(name, btn) {
+    function openTab(name) {
       document.querySelectorAll(".tab-pane").forEach(p => p.classList.remove("active"));
-      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll("[data-tab]").forEach(b => b.classList.toggle("active", b.dataset.tab === name));
       document.getElementById("tab-" + name).classList.add("active");
-      if (btn) btn.classList.add("active");
     }
 
     const presets = {
@@ -394,16 +423,23 @@
       document.getElementById("emotion").value = p.emotion;
     }
 
-    function addMood(phrase) {
+    function addText(phrase) {
       const el = document.getElementById("idea");
       el.value = el.value.trim() ? `${el.value.trim()}, ${phrase}` : phrase;
+    }
+
+    function updateVoTimer() {
+      const txt = document.getElementById("dialogue").value.trim();
+      const words = txt ? txt.split(/\s+/).length : 0;
+      const secs = Math.round(words * 0.45);
+      document.getElementById("voTimer").textContent = `${words} words ≈ ${secs}s`;
     }
 
     function enhanceIdea() {
       const el = document.getElementById("idea");
       const raw = el.value.trim();
       if (!raw) { alert("Pehle chhota sa idea likhein!"); return; }
-      el.value = `${raw}, ultra-detailed natural skin texture, rich atmospheric depth, subtle bokeh background, authentic cinematic lighting`;
+      el.value = `${raw}, ultra-detailed natural skin texture, rich atmospheric depth, authentic cinematic lighting`;
     }
 
     function surpriseMe() {
@@ -413,9 +449,8 @@
 
     function shareStudioLink(btn) {
       navigator.clipboard.writeText("https://pankajkhanna2030-tech.github.io/ai-growth-studio/");
-      const old = btn.textContent;
-      btn.textContent = "✅ Link Copied!";
-      setTimeout(() => btn.textContent = old, 1500);
+      const old = btn.textContent; btn.textContent = "✅ Copied!";
+      setTimeout(() => btn.textContent = old, 1400);
     }
 
     function toggleTheme() {
@@ -455,125 +490,167 @@
           return "#" + [d[0],d[1],d[2]].map(v => v.toString(16).padStart(2,"0")).join("").toUpperCase();
         });
         extractedPalette = hexes.join(", ");
-        document.getElementById("paletteBox").innerHTML = hexes.map(h => `<span class="swatch" style="background:${h}" title="${h}"></span>`).join("") + `<span style="font-size:11px; color:var(--muted);">${extractedPalette}</span>`;
+        document.getElementById("paletteBox").innerHTML = hexes.map(h => `<span class="swatch" style="background:${h}" title="${h}"></span>`).join("");
       };
       img.src = URL.createObjectURL(file);
     }
 
-    function generatePrompt() {
-      const mode = document.getElementById("mode").value;
-      const rawIdea = document.getElementById("idea").value.trim();
-      const idea = rawIdea || "A cinematic hero subject";
+    function buildPrompt(tag, moodOverride) {
+      const idea = document.getElementById("idea").value.trim() || "A cinematic hero subject";
       const profile = document.getElementById("masterProfile").value.trim();
       const dialogue = document.getElementById("dialogue").value.trim();
       const beat = document.getElementById("beat").value;
       const camMotion = document.getElementById("camMotion").value;
       const subMotion = document.getElementById("subMotion").value;
       const speedCurve = document.getElementById("speedCurve").value;
-      const emotion = document.getElementById("emotion").value;
+      const emotion = moodOverride || document.getElementById("emotion").value;
       const style = document.getElementById("style").value;
 
-      let text = `[${mode}]\n`;
-      if (profile) text += `Character Profile: ${profile}.\n`;
-      text += `Subject & Scene: ${idea}.\n`;
-      text += `Motion & Pacing: ${camMotion}; ${subMotion}; ${speedCurve}.\n`;
-      text += `Emotion & Mood: ${emotion}.\n`;
-      text += `Visual Style: ${style}.\n`;
-      if (extractedPalette) text += `Color Palette: Inspired by ${extractedPalette}.\n`;
-      text += `Timing & Format: ${beat}.\n`;
-      if (dialogue) text += `Hindi Dialogue / VO: "${dialogue}"\n`;
-      text += `Identity Constraint: Maintain exact facial identity and core structure from reference photo. No blurry face, extra fingers, or watermark.`;
+      let text = `[${tag}]\n`;
+      if (profile) text += `Character: ${profile}.\n`;
+      text += `Scene: ${idea}.\n`;
+      text += `Motion: ${camMotion}; ${subMotion}; ${speedCurve}.\n`;
+      text += `Emotion: ${emotion}.\n`;
+      text += `Style: ${style}.\n`;
+      if (extractedPalette) text += `Palette: ${extractedPalette}.\n`;
+      text += `Format: ${beat}.\n`;
+      if (dialogue) text += `Hindi VO: "${dialogue}"\n`;
+      text += `Constraints: Preserve exact facial identity from reference photo. No blur, extra fingers, or watermark.`;
+      return text;
+    }
 
-      document.getElementById("result").textContent = text;
-      document.getElementById("beforeBox").textContent = rawIdea || "(No custom idea entered)";
+    function generatePrompt(isBatch) {
+      const mode = document.getElementById("mode").value;
+      const rawIdea = document.getElementById("idea").value.trim();
+      const profile = document.getElementById("masterProfile").value.trim();
+      const dialogue = document.getElementById("dialogue").value.trim();
+      const emotion = document.getElementById("emotion").value;
+      const project = document.getElementById("projectFolder").value.trim() || "General";
+
+      let text = "";
+      if (isBatch) {
+        text = `=== VARIATION 1: EMOTIONAL ===\n${buildPrompt(mode, "Warm genuine smile, cozy heartwarming mood")}\n\n` +
+               `=== VARIATION 2: HEROIC ===\n${buildPrompt(mode, "Intense heroic stare, dramatic high-contrast mood")}\n\n` +
+               `=== VARIATION 3: VINTAGE ===\n${buildPrompt(mode, "Nostalgic teary-eyed, melancholic emotional mood")}`;
+      } else {
+        text = buildPrompt(mode);
+      }
+
+      lastGenerated = text;
+      document.getElementById("resultEditor").value = text;
       document.getElementById("captionResult").textContent = `${dialogue ? dialogue + " ✨\n\n" : "Cinematic AI Reel ✨\n\n"}#GoogleFlow #GoogleGemini #AIVideo #CinematicReels #AIGrowthStudio`;
-
-      document.getElementById("hookResult").textContent = dialogue
-        ? `"${dialogue.slice(0, 45)}..."`
-        : `"Wait till the last 3 seconds... 🔥"`;
-
-      let bgm = "Warm Acoustic Instrumental + soft ambient room tone";
-      if (emotion.includes("Heroic")) bgm = "Deep Cinematic Bass Drop + subtle whoosh/wind SFX";
-      else if (emotion.includes("Nostalgic")) bgm = "90s Retro Flute / Lo-Fi Rain + gentle footsteps SFX";
-      document.getElementById("musicResult").textContent = bgm;
+      document.getElementById("hookResult").textContent = dialogue ? `"${dialogue.slice(0, 45)}..."` : `"Wait till the last 3 seconds... 🔥"`;
+      document.getElementById("musicResult").textContent = emotion.includes("Heroic")
+        ? "Deep Bass Drop + subtle whoosh SFX"
+        : emotion.includes("Nostalgic") ? "90s Retro Flute / Lo-Fi Rain SFX" : "Warm Acoustic Instrumental";
 
       let score = 60 + (rawIdea.length > 15 ? 15 : 0) + (profile ? 10 : 0) + (dialogue ? 10 : 0) + (extractedPalette ? 5 : 0);
       document.getElementById("scorePill").textContent = `${score} / 100`;
-      document.getElementById("doctorMsg").textContent = score >= 90 ? "✅ Cinema-Ready V7 Prompt!" : "💡 Tip: Profile/Dialogue/Photo Palette add karke 100/100 karein.";
+      document.getElementById("doctorMsg").textContent = score >= 90 ? "✅ Cinema-Ready V8 Prompt!" : "💡 Tip: Add Profile/Dialogue/Palette for 100/100.";
 
-      saveToHistory(text, false);
-      openTab('output', document.querySelectorAll('.tab-btn')[1]);
+      saveToHistory(text, false, project);
+      openTab('output');
       document.getElementById("qrBox").style.display = "none";
     }
 
+    function switchFormat(target) {
+      const map = { flow: "Google Flow (Veo)", gemini: "Google Gemini (Image)", runway: "Runway / Kling (Video)" };
+      const text = buildPrompt(map[target]);
+      lastGenerated = text;
+      document.getElementById("resultEditor").value = text;
+    }
+
+    function resetOutput() {
+      if (lastGenerated) document.getElementById("resultEditor").value = lastGenerated;
+    }
+
     function copyText(id, btn) {
-      navigator.clipboard.writeText(document.getElementById(id).textContent);
+      const el = document.getElementById(id);
+      navigator.clipboard.writeText(el.value !== undefined ? el.value : el.textContent);
       if (btn) {
-        const old = btn.textContent;
-        btn.textContent = "✅ Copied!";
+        const old = btn.textContent; btn.textContent = "✅ Copied!";
         setTimeout(() => btn.textContent = old, 1400);
       }
     }
 
     function copyAndOpen(url) {
-      navigator.clipboard.writeText(document.getElementById("result").textContent);
+      navigator.clipboard.writeText(document.getElementById("resultEditor").value);
       window.open(url, "_blank");
     }
 
     function toggleQR() {
       const box = document.getElementById("qrBox");
       if (box.style.display === "block") { box.style.display = "none"; return; }
-      const txt = document.getElementById("result").textContent.slice(0, 600);
+      const txt = document.getElementById("resultEditor").value.slice(0, 600);
       document.getElementById("qrImg").src = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(txt)}`;
       box.style.display = "block";
     }
 
-    function shareWhatsApp() { window.open(`https://wa.me/?text=${encodeURIComponent(document.getElementById("result").textContent)}`, "_blank"); }
+    function shareWhatsApp() { window.open(`https://wa.me/?text=${encodeURIComponent(document.getElementById("resultEditor").value)}`, "_blank"); }
     function downloadTxt() {
       const a = document.createElement("a");
-      a.href = URL.createObjectURL(new Blob([document.getElementById("result").textContent], { type: "text/plain" }));
-      a.download = "ai-growth-studio-v7-prompt.txt";
+      a.href = URL.createObjectURL(new Blob([document.getElementById("resultEditor").value], { type: "text/plain" }));
+      a.download = "ai-growth-studio-v8-prompt.txt";
       a.click();
     }
 
-    function getHistory() { return JSON.parse(localStorage.getItem("ags_v6_history") || "[]"); }
-    function saveToHistory(text, isFav) {
+    function getHistory() { return JSON.parse(localStorage.getItem("ags_v8_history") || "[]"); }
+    function saveToHistory(text, isFav, project) {
       let list = getHistory();
-      list.unshift({ text, isFav, time: new Date().toLocaleTimeString() });
-      localStorage.setItem("ags_v6_history", JSON.stringify(list.slice(0, 20)));
+      list.unshift({ text, isFav, project: project || "General", time: new Date().toLocaleTimeString() });
+      localStorage.setItem("ags_v8_history", JSON.stringify(list.slice(0, 25)));
       renderHistory();
     }
-    function saveFavorite() { saveToHistory(document.getElementById("result").textContent, true); alert("Saved to Favorites ⭐"); }
-    function clearHistory() { localStorage.removeItem("ags_v6_history"); renderHistory(); }
+    function saveFavorite() {
+      const text = document.getElementById("resultEditor").value;
+      if (!text) return;
+      saveToHistory(text, true, document.getElementById("projectFolder").value.trim() || "Favorites");
+      alert("Saved to Favorites ⭐");
+    }
+    function reusePrompt(idx) {
+      const item = getHistory()[idx];
+      if (!item) return;
+      lastGenerated = item.text;
+      document.getElementById("resultEditor").value = item.text;
+      openTab('output');
+    }
+    function clearHistory() { localStorage.removeItem("ags_v8_history"); renderHistory(); }
     function exportBackup() {
       const a = document.createElement("a");
       a.href = URL.createObjectURL(new Blob([JSON.stringify(getHistory(), null, 2)], { type: "application/json" }));
-      a.download = "ai-growth-studio-backup.json";
+      a.download = "ai-growth-studio-v8-backup.json";
       a.click();
     }
     function importBackup(e) {
       const file = e.target.files[0];
       if (!file) return;
       const r = new FileReader();
-      r.onload = () => { localStorage.setItem("ags_v6_history", r.result); renderHistory(); alert("Backup Restored!"); };
+      r.onload = () => { localStorage.setItem("ags_v8_history", r.result); renderHistory(); alert("Backup Restored!"); };
       r.readAsText(file);
     }
     function renderHistory() {
       const q = (document.getElementById("searchVault").value || "").toLowerCase();
       const filter = document.getElementById("filterVault").value;
-      const list = getHistory().filter(i => {
+      const all = getHistory();
+      const html = all.map((i, idx) => ({ ...i, idx })).filter(i => {
         if (filter === "fav" && !i.isFav) return false;
-        if (q && !i.text.toLowerCase().includes(q)) return false;
+        if (q && !(i.text.toLowerCase().includes(q) || (i.project || "").toLowerCase().includes(q))) return false;
         return true;
-      });
-      document.getElementById("historyList").innerHTML = list.length
-        ? list.map(i => `<div class="history-item"><strong>${i.isFav ? "⭐ Favorite" : "🕘 Recent"} • ${i.time}</strong><pre>${i.text}</pre></div>`).join("")
-        : `<p style="font-size:12px; color:var(--muted);">No matching prompts found.</p>`;
+      }).map(i => `
+        <div class="history-item">
+          <div class="history-head">
+            <strong>${i.isFav ? "⭐" : "🕘"} [${i.project || "General"}] • ${i.time}</strong>
+            <button class="chip-btn" onclick="reusePrompt(${i.idx})">🔄 Reuse</button>
+          </div>
+          <pre>${i.text}</pre>
+        </div>
+      `).join("");
+      document.getElementById("historyList").innerHTML = html || `<p style="font-size:12px; color:var(--muted);">No matching prompts found.</p>`;
     }
 
     document.addEventListener("keydown", (e) => {
-      if (e.ctrlKey && e.key === "Enter") { e.preventDefault(); generatePrompt(); }
-      if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === "c") { e.preventDefault(); copyText("result"); }
+      if (e.ctrlKey && e.key === "Enter") { e.preventDefault(); generatePrompt(false); }
+      if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === "c") { e.preventDefault(); copyText("resultEditor"); }
     });
 
     renderHistory();
