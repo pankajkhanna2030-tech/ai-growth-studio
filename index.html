@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#070d1a" />
-  <title>AI Growth Studio V8 Studio</title>
+  <title>AI Growth Studio V10 Pro</title>
   <style>
     :root {
       --bg: #070d1a;
@@ -18,6 +18,8 @@
       --success: #22c55e;
       --warn: #f59e0b;
       --danger: #ef4444;
+      --pink: #ec4899;
+      --purple: #8b5cf6;
     }
     body.light {
       --bg: #f1f5f9;
@@ -35,7 +37,7 @@
       display: flex; justify-content: center; min-height: 100vh;
     }
     .container {
-      width: 100%; max-width: 960px; background: var(--card);
+      width: 100%; max-width: 980px; background: var(--card);
       padding: 20px; border-radius: 18px; border: 1px solid var(--border);
       box-shadow: 0 18px 48px rgba(0,0,0,0.45); align-self: flex-start;
     }
@@ -44,62 +46,59 @@
       flex-wrap: wrap; gap: 10px; margin-bottom: 12px;
     }
     h1 { margin: 0; font-size: 21px; color: var(--accent); display: flex; align-items: center; gap: 8px; }
-    .badge { font-size: 10px; background: linear-gradient(90deg, #38bdf8, #a78bfa); color: #052e16; padding: 2px 8px; border-radius: 10px; font-weight: 800; }
+    .badge { font-size: 10px; background: linear-gradient(90deg, #8b5cf6, #38bdf8); color: #fff; padding: 2px 8px; border-radius: 10px; font-weight: 800; }
     .top-actions { display: flex; gap: 6px; flex-wrap: wrap; }
     .chip-btn {
       padding: 6px 11px; font-size: 12px; font-weight: 600; background: var(--input-bg);
       color: var(--text); border: 1px solid var(--border); border-radius: 8px; cursor: pointer;
     }
     .chip-btn:hover { border-color: var(--accent); color: var(--accent); }
-    .tabs { display: flex; gap: 8px; margin-bottom: 16px; border-bottom: 1px solid var(--border); padding-bottom: 10px; flex-wrap: wrap; }
+    .tabs { display: flex; gap: 6px; margin-bottom: 16px; border-bottom: 1px solid var(--border); padding-bottom: 10px; flex-wrap: wrap; }
     .tab-btn {
-      padding: 8px 16px; border-radius: 10px; border: 1px solid var(--border);
-      background: var(--input-bg); color: var(--muted); font-weight: 700; font-size: 13px; cursor: pointer;
+      padding: 8px 13px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--input-bg); color: var(--muted); font-weight: 700; font-size: 12.5px; cursor: pointer;
     }
     .tab-btn.active { background: var(--accent); color: #0f172a; border-color: var(--accent); }
     .tab-pane { display: none; }
     .tab-pane.active { display: block; }
-    .templates, .mood-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+    .templates { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
     .tpl-btn {
       padding: 5px 11px; font-size: 12px; border-radius: 20px;
       border: 1px solid var(--accent); background: transparent; color: var(--accent);
       cursor: pointer; font-weight: 600;
     }
     .tpl-btn:hover { background: var(--accent); color: #0f172a; }
-    .mood-btn {
-      padding: 4px 10px; font-size: 11.5px; border-radius: 14px;
-      border: 1px dashed var(--border); background: var(--input-bg); color: var(--muted);
-      cursor: pointer;
-    }
-    .mood-btn:hover { border-color: var(--warn); color: var(--warn); }
+    .tpl-pink { border-color: var(--pink); color: var(--pink); }
+    .tpl-pink:hover { background: var(--pink); color: #fff; }
     .group-title {
-      margin: 14px 0 6px; padding-bottom: 4px; border-bottom: 1px solid var(--border);
-      font-size: 12px; font-weight: 700; color: var(--accent); text-transform: uppercase;
+      margin: 12px 0 6px; padding-bottom: 4px; border-bottom: 1px solid var(--border);
+      font-size: 11.5px; font-weight: 700; color: var(--accent); text-transform: uppercase;
     }
     label { display: block; margin: 8px 0 4px; font-size: 12px; font-weight: 600; }
-    textarea, select, input[type="text"], input[type="file"] {
+    textarea, select, input[type="text"] {
       width: 100%; padding: 9px 11px; border-radius: 9px; border: 1px solid var(--border);
       background: var(--input-bg); color: var(--text); font-size: 13px;
     }
     textarea { min-height: 70px; resize: vertical; }
-    #resultEditor { min-height: 170px; font-family: inherit; line-height: 1.5; border-color: var(--accent); }
+    #resultEditor { min-height: 190px; line-height: 1.5; border-color: var(--accent); }
     .input-with-btn { display: flex; gap: 6px; }
     .icon-btn {
       padding: 0 12px; border-radius: 9px; border: 1px solid var(--border);
       background: var(--input-bg); color: var(--text); cursor: pointer; font-size: 13px; font-weight: 600;
-      white-space: nowrap;
     }
-    .icon-btn:hover { border-color: var(--accent); color: var(--accent); }
-    .icon-btn.recording { background: var(--danger); border-color: var(--danger); color: #fff; }
     .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
-    .swatches { display: flex; gap: 6px; margin-top: 6px; align-items: center; flex-wrap: wrap; }
-    .swatch { width: 24px; height: 24px; border-radius: 6px; border: 1px solid var(--border); }
+    .check-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px;
+      background: var(--input-bg); padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border);
+    }
+    .check-grid label { margin: 0; font-weight: 500; display: flex; align-items: center; gap: 6px; cursor: pointer; font-size: 12.5px; }
     .btn-primary {
       margin-top: 14px; width: 100%; padding: 13px; border: none; border-radius: 10px;
-      background: var(--accent); color: #0f172a; font-size: 15px; font-weight: 700; cursor: pointer;
+      background: var(--accent); color: #0f172a; font-size: 14.5px; font-weight: 700; cursor: pointer;
     }
-    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-pink { background: var(--pink); color: #fff; }
+    .btn-purple { background: var(--purple); color: #fff; }
     .score-bar {
       margin-bottom: 12px; padding: 10px 12px; border-radius: 10px;
       background: rgba(56, 189, 248, 0.12); border: 1px solid var(--border);
@@ -110,10 +109,6 @@
     pre {
       margin: 0; padding: 12px; background: var(--input-bg); border: 1px solid var(--border);
       border-radius: 10px; white-space: pre-wrap; font-size: 12.5px; line-height: 1.5; color: var(--text);
-    }
-    .info-card {
-      padding: 10px 12px; background: var(--input-bg); border: 1px solid var(--border);
-      border-radius: 10px; font-size: 12px; line-height: 1.45;
     }
     .safezone {
       width: 180px; height: 310px; border: 2px solid var(--border); border-radius: 16px;
@@ -135,20 +130,22 @@
     .btn-txt { background: #64748b; color: #fff; }
     .tool-gemini { background: #1d4ed8; color: #fff; }
     .tool-flow { background: #7c3aed; color: #fff; }
+    .tool-kling { background: #db2777; color: #fff; }
+    .tool-runway { background: #0f766e; color: #fff; }
     .tool-link { background: var(--border); color: var(--text); }
-    .qr-box { text-align: center; margin-top: 12px; display: none; }
-    .qr-box img { background: #fff; padding: 8px; border-radius: 10px; max-width: 170px; }
     .history-item { padding: 10px; margin-top: 8px; background: var(--input-bg); border: 1px solid var(--border); border-radius: 8px; font-size: 12px; }
     .history-item pre { border: none; padding: 4px 0 0; color: var(--muted); max-height: 75px; overflow: hidden; }
     .history-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .tip-box {
+      padding: 10px 12px; border-radius: 10px; background: rgba(139, 92, 246, 0.12);
+      border: 1px dashed var(--purple); font-size: 12px; color: var(--text); margin-bottom: 12px;
+    }
     .bottom-nav {
       position: fixed; bottom: 0; left: 0; right: 0; background: var(--card);
       border-top: 1px solid var(--border); display: none; justify-content: space-around;
       padding: 8px 4px; z-index: 99;
     }
-    .bottom-nav button {
-      background: none; border: none; color: var(--muted); font-size: 12px; font-weight: 700; cursor: pointer;
-    }
+    .bottom-nav button { background: none; border: none; color: var(--muted); font-size: 11px; font-weight: 700; cursor: pointer; }
     .bottom-nav button.active { color: var(--accent); }
     .timer-badge { font-size: 11px; color: var(--accent); font-weight: 600; float: right; }
     footer { margin-top: 18px; text-align: center; font-size: 11.5px; color: var(--muted); }
@@ -162,19 +159,19 @@
 <body>
   <div class="container">
     <div class="header">
-      <h1>AI Growth Studio <span class="badge">V8 STUDIO</span></h1>
+      <h1>AI Growth Studio <span class="badge">V10 PRO</span></h1>
       <div class="top-actions">
-        <button class="chip-btn" onclick="surpriseMe()">🎲 Surprise</button>
-        <button class="chip-btn" onclick="shareStudioLink(this)">🔗 Share App</button>
         <button class="chip-btn" onclick="toggleTheme()" id="themeBtn">☀️ Light</button>
         <button class="chip-btn" onclick="toggleLang()" id="langBtn">हिंदी</button>
       </div>
     </div>
 
     <div class="tabs">
-      <button class="tab-btn active" data-tab="create" onclick="openTab('create')">1. Create Studio</button>
-      <button class="tab-btn" data-tab="output" onclick="openTab('output')">2. Output & Safe-Zone</button>
-      <button class="tab-btn" data-tab="vault" onclick="openTab('vault')">3. History & Projects</button>
+      <button class="tab-btn active" data-tab="create" onclick="openTab('create')">1. Video / Image</button>
+      <button class="tab-btn" data-tab="refcopy" onclick="openTab('refcopy')">🔁 2. Ref Video Copy</button>
+      <button class="tab-btn" data-tab="lipsync" onclick="openTab('lipsync')">🎤 3. Song Lip-Sync</button>
+      <button class="tab-btn" data-tab="output" onclick="openTab('output')">4. Output & Tools</button>
+      <button class="tab-btn" data-tab="vault" onclick="openTab('vault')">5. Vault</button>
     </div>
 
     <!-- TAB 1: CREATE -->
@@ -184,12 +181,11 @@
         <button class="tpl-btn" onclick="applyTemplate('retro')">🎞️ 90s Retro</button>
         <button class="tpl-btn" onclick="applyTemplate('figurine')">🧸 3D Figurine</button>
         <button class="tpl-btn" onclick="applyTemplate('pranam')">🙏 Family Pranam</button>
-        <button class="tpl-btn" onclick="applyTemplate('storm')">⚡ Stormy VFX</button>
       </div>
 
-      <div class="row-3">
+      <div class="row">
         <div>
-          <label>Platform / Auto-Format</label>
+          <label>Platform / Mode</label>
           <select id="mode">
             <option value="Google Flow (Veo)">Google Flow (Veo)</option>
             <option value="Google Gemini (Image)">Google Gemini (Image)</option>
@@ -200,47 +196,29 @@
           <label>Project Folder</label>
           <input type="text" id="projectFolder" placeholder="e.g., Bike Reel Series" />
         </div>
-        <div>
-          <label>Format & Beat-Sync</label>
-          <select id="beat">
-            <option value="9:16 Reels — Slow Emotional (0-4s, 4-8s, 8-12s)">9:16 Reels (Slow)</option>
-            <option value="9:16 Reels — Medium Beat (0-2.5s, 2.5-5s, 5-8s)">9:16 Reels (Medium)</option>
-            <option value="9:16 Reels — Fast Drop (0-1.5s, 1.5-3s, 3-5s)">9:16 Reels (Fast)</option>
-            <option value="16:9 YouTube Widescreen (24 FPS)">16:9 YouTube</option>
-          </select>
-        </div>
       </div>
 
-      <label>Main Subject & Scene (Type, 🎙️ Speak, or ✨ Enhance)</label>
+      <label>Main Subject & Scene (Type or 🎙️ Speak)</label>
       <div class="input-with-btn">
         <textarea id="idea" placeholder="Example: A man riding a motorbike on a highway, cinematic hero entry..."></textarea>
-        <button class="icon-btn" onclick="enhanceIdea()">✨ Enhance</button>
-        <button class="icon-btn" id="micBtn" onclick="startVoice()">🎙️</button>
-      </div>
-
-      <label style="margin-top:6px; color:var(--muted); font-size:11px;">Quick Swapper (Outfit / Location / Hindi Mood):</label>
-      <div class="mood-chips">
-        <button class="mood-btn" onclick="addText('wearing a crisp black cotton shirt')">👕 Black Shirt</button>
-        <button class="mood-btn" onclick="addText('wearing a traditional cream kurta')">🧥 Kurta</button>
-        <button class="mood-btn" onclick="addText('wearing a rugged dark leather jacket')">🧥 Leather Jacket</button>
-        <button class="mood-btn" onclick="addText('on an open scenic highway at sunset')">🛣️ Highway</button>
-        <button class="mood-btn" onclick="addText('on a rainy city rooftop at night')">🌧️ Rooftop</button>
-        <button class="mood-btn" onclick="addText('drenched evening atmosphere, misty wet reflections, amber streetlights')">🌆 Bheegi Shaam</button>
-        <button class="mood-btn" onclick="addText('earthy rural Indian village backdrop, warm golden dust')">🌾 Gaav Ki Mitti</button>
+        <button class="icon-btn" onclick="startVoice('idea')">🎙️</button>
       </div>
 
       <div class="row">
         <div>
-          <label>Hindi Dialogue / Voiceover <span class="timer-badge" id="voTimer">0 words ≈ 0s</span></label>
-          <input type="text" id="dialogue" oninput="updateVoTimer()" placeholder="उदाहरण: वक़्त बदलता है, बस हौसला रखो..." />
-        </div>
-        <div>
           <label>My Character / Face Profile (Auto-Saved)</label>
           <input type="text" id="masterProfile" oninput="saveProfile()" placeholder="e.g., 39yo Indian man, short beard" />
         </div>
+        <div>
+          <label>Emotion & Mood</label>
+          <select id="emotion">
+            <option value="Warm genuine smile, cozy heartwarming mood">Warm Smile (Cozy)</option>
+            <option value="Intense heroic stare, dramatic high-contrast mood">Heroic Stare (Dramatic)</option>
+            <option value="Nostalgic teary-eyed, melancholic emotional mood">Nostalgic / Emotional</option>
+          </select>
+        </div>
       </div>
 
-      <div class="group-title">🎬 Motion, Emotion & Style</div>
       <div class="row-3">
         <div>
           <label>Camera Motion</label>
@@ -248,16 +226,6 @@
             <option value="Smooth slow push-in toward subject">Slow Push-In</option>
             <option value="Dynamic FPV drone tracking shot">FPV Drone Tracking</option>
             <option value="Slow 360-degree orbit around subject">Orbit / 360° Pan</option>
-            <option value="Low-angle crane shot rising slowly">Crane Shot</option>
-          </select>
-        </div>
-        <div>
-          <label>Subject Motion</label>
-          <select id="subMotion">
-            <option value="Subtle breathing, blinking, gentle wind in hair/clothes">Breathing & Wind</option>
-            <option value="Confident walking forward toward camera">Walking Forward</option>
-            <option value="Slowly turning head toward camera">Turning Head</option>
-            <option value="Traditional Pranam gesture">Pranam Gesture</option>
           </select>
         </div>
         <div>
@@ -268,41 +236,118 @@
             <option value="Natural real-time pacing">Real-Time</option>
           </select>
         </div>
-      </div>
-
-      <div class="row-3">
-        <div>
-          <label>Expression & Mood</label>
-          <select id="emotion">
-            <option value="Warm genuine smile, cozy heartwarming mood">Warm Smile (Cozy)</option>
-            <option value="Intense heroic stare, dramatic high-contrast mood">Heroic Stare (Dramatic)</option>
-            <option value="Nostalgic teary-eyed, melancholic emotional mood">Nostalgic / Emotional</option>
-            <option value="Calm confident gaze, inspiring mood">Calm & Inspiring</option>
-          </select>
-        </div>
         <div>
           <label>Visual Style</label>
           <select id="style">
             <option value="Cinematic Photorealistic, 8K, ultra-detailed">Cinematic Photorealistic</option>
             <option value="1990s Retro Bollywood film aesthetic, subtle grain">1990s Retro Bollywood</option>
             <option value="1/7 scale 3D collectible PVC figurine, macro">3D Collectible Figurine</option>
-            <option value="Dramatic stormy rooftop VFX, golden energy">Stormy VFX / Action</option>
+          </select>
+        </div>
+      </div>
+
+      <button class="btn-primary" onclick="generateNormalPrompt()">🚀 Generate Video / Image Prompt</button>
+    </div>
+
+    <!-- TAB 2: REF VIDEO COPY (@video1 + @image1) -->
+    <div id="tab-refcopy" class="tab-pane">
+      <div class="tip-box">
+        <strong>How to Use:</strong> Ye tab <strong>Video-to-Video / Motion Transfer</strong> prompt banata hai. Isse copy karke <strong>Runway / Kling AI / Google Flow</strong> mein apna <strong><code>@video1</code></strong> (Reference Video) aur <strong><code>@image1</code></strong> (Aapki Photo) upload karein.
+      </div>
+
+      <div class="row-3">
+        <div>
+          <label>Reference Video Duration</label>
+          <select id="refDuration">
+            <option value="5 seconds">5 Seconds</option>
+            <option value="10 seconds">10 Seconds</option>
+            <option value="10.9 seconds">10.9 Seconds</option>
+            <option value="15 seconds">15 Seconds</option>
+            <option value="Exact full duration of @video1">Full Length (@video1)</option>
           </select>
         </div>
         <div>
-          <label>Photo Palette Extractor</label>
-          <input type="file" accept="image/*" onchange="extractColors(event)" />
-          <div class="swatches" id="paletteBox"></div>
+          <label>Aspect Ratio & FPS</label>
+          <select id="refAspect">
+            <option value="9:16 vertical, 1080x1920, 30 FPS">9:16 Vertical (Reels/Shorts)</option>
+            <option value="16:9 widescreen, 1920x1080, 24 FPS">16:9 Widescreen (YouTube)</option>
+          </select>
+        </div>
+        <div>
+          <label>Audio Rule</label>
+          <select id="refAudio">
+            <option value="Preserve original audio/music timing from @video1">Keep @video1 Audio</option>
+            <option value="Muted / no audio track">Muted (No Audio)</option>
+          </select>
         </div>
       </div>
 
-      <div class="row">
-        <button class="btn-primary" onclick="generatePrompt(false)">🚀 Generate V8 Prompt (Ctrl+Enter)</button>
-        <button class="btn-primary" style="background:var(--warn); color:#451a03;" onclick="generatePrompt(true)">⚡ Batch: 3 Variations</button>
+      <div class="group-title">🎥 Keep Exactly from Reference Video (@video1)</div>
+      <div class="check-grid">
+        <label><input type="checkbox" id="kCam" checked /> Camera motion & angles</label>
+        <label><input type="checkbox" id="kBody" checked /> Body movement & choreography</label>
+        <label><input type="checkbox" id="kExpr" checked /> Facial expressions & head turns</label>
+        <label><input type="checkbox" id="kBg" checked /> Exact background & environment</label>
+        <label><input type="checkbox" id="kLight" checked /> Lighting, physics & VFX</label>
       </div>
+
+      <div class="group-title">🧑 Replace Subject Using Reference Image (@image1)</div>
+      <div class="check-grid">
+        <label><input type="checkbox" id="rFace" checked /> Exact face identity & structure</label>
+        <label><input type="checkbox" id="rHair" checked /> Exact hairstyle & beard/makeup</label>
+        <label><input type="checkbox" id="rOutfit" checked /> Exact outfit from @image1</label>
+      </div>
+
+      <label>Special Outfit / Shot Notes (Optional)</label>
+      <input type="text" id="refNotes" placeholder="Example: Retain only the dark jacket/blazer carried over the shoulder from @video1" />
+
+      <button class="btn-primary btn-purple" onclick="generateRefCopyPrompt()">🔁 Generate Exact Ref Video Copy Prompt</button>
     </div>
 
-    <!-- TAB 2: OUTPUT -->
+    <!-- TAB 3: SONG LIP-SYNC -->
+    <div id="tab-lipsync" class="tab-pane">
+      <div class="templates">
+        <button class="tpl-btn tpl-pink" onclick="loadSongPreset('romantic')">❤️ Romantic Classic</button>
+        <button class="tpl-btn tpl-pink" onclick="loadSongPreset('sad')">🌧️ Sad Soulful</button>
+        <button class="tpl-btn tpl-pink" onclick="loadSongPreset('retro')">🎵 90s Retro</button>
+      </div>
+
+      <label>Paste Song Lyrics (Hindi / English) <span class="timer-badge" id="songTimer">0 words ≈ 0s</span></label>
+      <div class="input-with-btn">
+        <textarea id="songLyrics" oninput="updateSongTimer()" placeholder="उदाहरण: यह रातें, यह मौसम, नदी का किनारा, यह चंचल हवा..."></textarea>
+        <button class="icon-btn" onclick="startVoice('songLyrics')">🎙️</button>
+      </div>
+
+      <div class="row-3">
+        <div>
+          <label>Singing Vibe</label>
+          <select id="songVibe">
+            <option value="Romantic soft melody, gentle warm smile, loving eye contact">Romantic Soft</option>
+            <option value="Soulful sad ballad, deep emotional eyes, subtle head tilt">Sad Soulful</option>
+            <option value="90s retro classic Bollywood charm, nostalgic dreamy gaze">90s Retro Classic</option>
+          </select>
+        </div>
+        <div>
+          <label>Setting / Background</label>
+          <select id="songBg">
+            <option value="Misty riverside evening with warm glowing lanterns">Riverside Evening</option>
+            <option value="Rainy night street with soft amber bokeh lights">Rainy Night Street</option>
+            <option value="Cozy sunlit studio room, clean soft background">Studio Portrait</option>
+          </select>
+        </div>
+        <div>
+          <label>Lip-Sync Intensity</label>
+          <select id="lipIntensity">
+            <option value="Natural subtle lip-sync, soft breathing, gentle blinks">Natural & Subtle</option>
+            <option value="Expressive passionate singing with emotional eyebrows">Expressive Singing</option>
+          </select>
+        </div>
+      </div>
+
+      <button class="btn-primary btn-pink" onclick="generateLipSyncPrompt()">🎤 Generate Song Lip-Sync Prompt</button>
+    </div>
+
+    <!-- TAB 4: OUTPUT -->
     <div id="tab-output" class="tab-pane">
       <div class="score-bar">
         <span id="doctorMsg">Editable Prompt Studio</span>
@@ -311,38 +356,19 @@
 
       <div class="output-grid">
         <div>
-          <div class="action-grid" style="margin-top:0; margin-bottom:8px;">
-            <button class="chip-btn" onclick="switchFormat('flow')">Format: Google Flow</button>
-            <button class="chip-btn" onclick="switchFormat('gemini')">Format: Gemini</button>
-            <button class="chip-btn" onclick="switchFormat('runway')">Format: Runway/Kling</button>
-            <button class="chip-btn" onclick="resetOutput()">↩️ Reset Edit</button>
-          </div>
-          <textarea id="resultEditor" placeholder="Pehle 'Create Studio' tab se prompt generate karein..."></textarea>
+          <textarea id="resultEditor" placeholder="Generate a prompt from Tab 1, 2, or 3..."></textarea>
           <div class="action-grid">
-            <button class="btn-sm btn-copy" onclick="copyText('resultEditor', this)">📋 Copy</button>
-            <button class="btn-sm tool-gemini" onclick="copyAndOpen('https://gemini.google.com/')">✨ Copy & Open Gemini</button>
-            <button class="btn-sm tool-flow" onclick="copyAndOpen('https://labs.google/fx/tools/flow')">🎬 Copy & Open Flow</button>
+            <button class="btn-sm btn-copy" onclick="copyText('resultEditor', this)">📋 Copy Prompt</button>
+            <button class="btn-sm tool-runway" onclick="copyAndOpen('https://runwayml.com/')">🎥 Copy & Open Runway</button>
+            <button class="btn-sm tool-kling" onclick="copyAndOpen('https://klingai.com/')">🎤 Copy & Open Kling</button>
           </div>
           <div class="action-grid">
+            <button class="btn-sm tool-gemini" onclick="copyAndOpen('https://gemini.google.com/')">✨ Gemini</button>
+            <button class="btn-sm tool-flow" onclick="copyAndOpen('https://labs.google/fx/tools/flow')">🎬 Flow</button>
+            <a class="btn-sm tool-link" href="https://www.hedra.com/" target="_blank">Hedra ↗</a>
             <button class="btn-sm btn-fav" onclick="saveFavorite()">⭐ Favorite</button>
             <button class="btn-sm btn-wa" onclick="shareWhatsApp()">💬 WhatsApp</button>
-            <button class="btn-sm tool-link" onclick="toggleQR()">📲 QR to Phone</button>
             <button class="btn-sm btn-txt" onclick="downloadTxt()">⬇️ .txt</button>
-          </div>
-          <div class="qr-box" id="qrBox">
-            <img id="qrImg" alt="QR Code" />
-            <div style="font-size:11px; color:var(--muted); margin-top:4px;">Phone camera se scan karke copy karein</div>
-          </div>
-
-          <div class="row" style="margin-top:12px;">
-            <div class="info-card">
-              <strong>🔥 3-Second Hook</strong><br />
-              <span id="hookResult" style="color:var(--muted);">Generate to view...</span>
-            </div>
-            <div class="info-card">
-              <strong>🎵 BGM & SFX</strong><br />
-              <span id="musicResult" style="color:var(--muted);">Generate to view...</span>
-            </div>
           </div>
         </div>
 
@@ -359,44 +385,31 @@
 
       <label style="margin-top:14px;">📱 Auto Caption & Trending Hashtags</label>
       <pre id="captionResult"></pre>
-      <button class="btn-sm btn-copy" style="margin-top:6px;" onclick="copyText('captionResult', this)">📋 Copy Caption</button>
     </div>
 
-    <!-- TAB 3: VAULT -->
+    <!-- TAB 5: VAULT -->
     <div id="tab-vault" class="tab-pane">
-      <div class="row" style="margin-bottom:10px;">
-        <input type="text" id="searchVault" oninput="renderHistory()" placeholder="🔍 Search prompts or project folder..." />
-        <select id="filterVault" onchange="renderHistory()">
-          <option value="all">All Saved Prompts</option>
-          <option value="fav">⭐ Favorites Only</option>
-        </select>
-      </div>
-      <div class="action-grid" style="margin-top:0; margin-bottom:12px;">
+      <input type="text" id="searchVault" oninput="renderHistory()" placeholder="🔍 Search saved prompts..." style="margin-bottom:10px;" />
+      <div class="action-grid" style="margin-top:0; margin-bottom:10px;">
         <button class="btn-sm tool-link" onclick="exportBackup()">⬇️ Export (.json)</button>
-        <button class="btn-sm tool-link" onclick="document.getElementById('importFile').click()">⬆️ Restore (.json)</button>
         <button class="btn-sm btn-txt" onclick="clearHistory()">🗑️ Clear All</button>
-        <input type="file" id="importFile" accept=".json" style="display:none;" onchange="importBackup(event)" />
       </div>
       <div id="historyList"></div>
     </div>
 
-    <footer><strong>AI Growth Studio V8 Studio</strong> • Ctrl+Enter (Generate) | Ctrl+Shift+C (Copy)</footer>
+    <footer><strong>AI Growth Studio V10 Pro</strong> • Ref Video Copy + Lip-Sync + Video/Image Studio</footer>
   </div>
 
-  <!-- Mobile Bottom Nav -->
   <nav class="bottom-nav">
     <button class="active" data-tab="create" onclick="openTab('create')">✨ Create</button>
+    <button data-tab="refcopy" onclick="openTab('refcopy')">🔁 Ref Copy</button>
+    <button data-tab="lipsync" onclick="openTab('lipsync')">🎤 Lip-Sync</button>
     <button data-tab="output" onclick="openTab('output')">🎬 Output</button>
     <button data-tab="vault" onclick="openTab('vault')">📁 Vault</button>
   </nav>
 
-  <canvas id="colorCanvas" style="display:none;"></canvas>
-
   <script>
     let currentLang = "en";
-    let extractedPalette = "";
-    let lastGenerated = "";
-
     document.getElementById("masterProfile").value = localStorage.getItem("ags_profile") || "";
     function saveProfile() { localStorage.setItem("ags_profile", document.getElementById("masterProfile").value); }
 
@@ -407,11 +420,10 @@
     }
 
     const presets = {
-      bike: { idea: "Stylish Indian man riding a white motorcycle on a highway, hero entry", style: "Cinematic Photorealistic, 8K, ultra-detailed", camMotion: "Dynamic FPV drone tracking shot", subMotion: "Confident walking forward toward camera", emotion: "Intense heroic stare, dramatic high-contrast mood" },
-      retro: { idea: "1990s Bollywood hero walking on a misty vintage street at dusk", style: "1990s Retro Bollywood film aesthetic, subtle grain", camMotion: "Smooth slow push-in toward subject", subMotion: "Slowly turning head toward camera", emotion: "Nostalgic teary-eyed, melancholic emotional mood" },
-      figurine: { idea: "1/7 scale collectible PVC figurine on a round wooden desk display base", style: "1/7 scale 3D collectible PVC figurine, macro", camMotion: "Slow 360-degree orbit around subject", subMotion: "Subtle breathing, blinking, gentle wind in hair/clothes", emotion: "Calm confident gaze, inspiring mood" },
-      pranam: { idea: "Respectful Indian man performing traditional Pranam touching feet of elders indoors", style: "Cinematic Photorealistic, 8K, ultra-detailed", camMotion: "Smooth slow push-in toward subject", subMotion: "Traditional Pranam gesture", emotion: "Warm genuine smile, cozy heartwarming mood" },
-      storm: { idea: "Hero standing on a stormy rooftop in heavy rain with golden lightning energy", style: "Dramatic stormy rooftop VFX, golden energy", camMotion: "Low-angle crane shot rising slowly", subMotion: "Slowly turning head toward camera", emotion: "Intense heroic stare, dramatic high-contrast mood" }
+      bike: { idea: "Stylish Indian man riding a white motorcycle on a highway, hero entry", style: "Cinematic Photorealistic, 8K, ultra-detailed", camMotion: "Dynamic FPV drone tracking shot", emotion: "Intense heroic stare, dramatic high-contrast mood" },
+      retro: { idea: "1990s Bollywood hero walking on a misty vintage street at dusk", style: "1990s Retro Bollywood film aesthetic, subtle grain", camMotion: "Smooth slow push-in toward subject", emotion: "Nostalgic teary-eyed, melancholic emotional mood" },
+      figurine: { idea: "1/7 scale collectible PVC figurine on a round wooden desk display base", style: "1/7 scale 3D collectible PVC figurine, macro", camMotion: "Slow 360-degree orbit around subject", emotion: "Warm genuine smile, cozy heartwarming mood" },
+      pranam: { idea: "Respectful Indian man performing traditional Pranam touching feet of elders indoors", style: "Cinematic Photorealistic, 8K, ultra-detailed", camMotion: "Smooth slow push-in toward subject", emotion: "Warm genuine smile, cozy heartwarming mood" }
     };
 
     function applyTemplate(k) {
@@ -419,38 +431,24 @@
       document.getElementById("idea").value = p.idea;
       document.getElementById("style").value = p.style;
       document.getElementById("camMotion").value = p.camMotion;
-      document.getElementById("subMotion").value = p.subMotion;
       document.getElementById("emotion").value = p.emotion;
     }
 
-    function addText(phrase) {
-      const el = document.getElementById("idea");
-      el.value = el.value.trim() ? `${el.value.trim()}, ${phrase}` : phrase;
+    function loadSongPreset(type) {
+      const map = {
+        romantic: "यह रातें, यह मौसम, नदी का किनारा, यह चंचल हवा...",
+        sad: "मेरे नैना सावन भादो, फिर भी मेरा मन प्यासा...",
+        retro: "पल पल दिल के पास तुम रहती हो..."
+      };
+      document.getElementById("songLyrics").value = map[type];
+      updateSongTimer();
     }
 
-    function updateVoTimer() {
-      const txt = document.getElementById("dialogue").value.trim();
+    function updateSongTimer() {
+      const txt = document.getElementById("songLyrics").value.trim();
       const words = txt ? txt.split(/\s+/).length : 0;
-      const secs = Math.round(words * 0.45);
-      document.getElementById("voTimer").textContent = `${words} words ≈ ${secs}s`;
-    }
-
-    function enhanceIdea() {
-      const el = document.getElementById("idea");
-      const raw = el.value.trim();
-      if (!raw) { alert("Pehle chhota sa idea likhein!"); return; }
-      el.value = `${raw}, ultra-detailed natural skin texture, rich atmospheric depth, authentic cinematic lighting`;
-    }
-
-    function surpriseMe() {
-      const keys = Object.keys(presets);
-      applyTemplate(keys[Math.floor(Math.random() * keys.length)]);
-    }
-
-    function shareStudioLink(btn) {
-      navigator.clipboard.writeText("https://pankajkhanna2030-tech.github.io/ai-growth-studio/");
-      const old = btn.textContent; btn.textContent = "✅ Copied!";
-      setTimeout(() => btn.textContent = old, 1400);
+      const secs = Math.max(5, Math.round(words * 0.55));
+      document.getElementById("songTimer").textContent = `${words} words ≈ ${secs}s clip`;
     }
 
     function toggleTheme() {
@@ -463,114 +461,94 @@
       document.getElementById("langBtn").textContent = currentLang === "en" ? "हिंदी" : "English";
     }
 
-    function startVoice() {
+    function startVoice(targetId) {
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SR) { alert("Chrome browser mein voice input try karein."); return; }
-      const btn = document.getElementById("micBtn");
       const rec = new SR();
       rec.lang = currentLang === "hi" ? "hi-IN" : "en-IN";
-      btn.classList.add("recording");
-      rec.onresult = (e) => { document.getElementById("idea").value = e.results[0][0].transcript; };
-      rec.onend = () => btn.classList.remove("recording");
+      rec.onresult = (e) => {
+        document.getElementById(targetId).value = e.results[0][0].transcript;
+        if (targetId === "songLyrics") updateSongTimer();
+      };
       rec.start();
     }
 
-    function extractColors(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-      const img = new Image();
-      img.onload = () => {
-        const c = document.getElementById("colorCanvas");
-        const ctx = c.getContext("2d");
-        c.width = 40; c.height = 40;
-        ctx.drawImage(img, 0, 0, 40, 40);
-        const pts = [[10,10],[30,10],[10,30],[30,30]];
-        const hexes = pts.map(([x,y]) => {
-          const d = ctx.getImageData(x,y,1,1).data;
-          return "#" + [d[0],d[1],d[2]].map(v => v.toString(16).padStart(2,"0")).join("").toUpperCase();
-        });
-        extractedPalette = hexes.join(", ");
-        document.getElementById("paletteBox").innerHTML = hexes.map(h => `<span class="swatch" style="background:${h}" title="${h}"></span>`).join("");
-      };
-      img.src = URL.createObjectURL(file);
-    }
-
-    function buildPrompt(tag, moodOverride) {
+    function generateNormalPrompt() {
+      const mode = document.getElementById("mode").value;
       const idea = document.getElementById("idea").value.trim() || "A cinematic hero subject";
       const profile = document.getElementById("masterProfile").value.trim();
-      const dialogue = document.getElementById("dialogue").value.trim();
-      const beat = document.getElementById("beat").value;
+      const emotion = document.getElementById("emotion").value;
       const camMotion = document.getElementById("camMotion").value;
-      const subMotion = document.getElementById("subMotion").value;
       const speedCurve = document.getElementById("speedCurve").value;
-      const emotion = moodOverride || document.getElementById("emotion").value;
       const style = document.getElementById("style").value;
 
-      let text = `[${tag}]\n`;
+      let text = `[${mode}]\n`;
       if (profile) text += `Character: ${profile}.\n`;
-      text += `Scene: ${idea}.\n`;
-      text += `Motion: ${camMotion}; ${subMotion}; ${speedCurve}.\n`;
-      text += `Emotion: ${emotion}.\n`;
-      text += `Style: ${style}.\n`;
-      if (extractedPalette) text += `Palette: ${extractedPalette}.\n`;
-      text += `Format: ${beat}.\n`;
-      if (dialogue) text += `Hindi VO: "${dialogue}"\n`;
-      text += `Constraints: Preserve exact facial identity from reference photo. No blur, extra fingers, or watermark.`;
-      return text;
+      text += `Scene: ${idea}.\nMotion: ${camMotion}; ${speedCurve}.\nEmotion: ${emotion}.\nStyle: ${style}.\nFormat: 9:16 vertical, 1080x1920, 30 FPS.\nConstraints: Preserve exact facial identity from reference photo. No blur, extra fingers, or watermark.`;
+
+      finishOutput(text, "Cinema-Ready Video/Image Prompt", "#GoogleFlow #GoogleGemini #AIVideo #CinematicReels #AIGrowthStudio");
     }
 
-    function generatePrompt(isBatch) {
-      const mode = document.getElementById("mode").value;
-      const rawIdea = document.getElementById("idea").value.trim();
+    function generateRefCopyPrompt() {
+      const dur = document.getElementById("refDuration").value;
+      const aspect = document.getElementById("refAspect").value;
+      const audio = document.getElementById("refAudio").value;
+      const notes = document.getElementById("refNotes").value.trim();
+
+      const keepList = [];
+      if (document.getElementById("kCam").checked) keepList.push("exact camera motion, angles, and shot transitions");
+      if (document.getElementById("kBody").checked) keepList.push("exact body movement, pose, and choreography");
+      if (document.getElementById("kExpr").checked) keepList.push("exact facial expressions and head turns");
+      if (document.getElementById("kBg").checked) keepList.push("exact background environment and framing");
+      if (document.getElementById("kLight").checked) keepList.push("exact lighting, cloth physics, and VFX effects");
+
+      const repList = [];
+      if (document.getElementById("rFace").checked) repList.push("exact facial identity, structure, and features");
+      if (document.getElementById("rHair").checked) repList.push("exact hairstyle and facial details");
+      if (document.getElementById("rOutfit").checked) repList.push("exact clothing/outfit");
+
+      let text = `[REFERENCE VIDEO MOTION TRANSFER & CHARACTER REPLACEMENT | @video1 + @image1]\n`;
+      text += `Task: Recreate @video1 with the main person replaced exclusively by the subject from @image1.\n`;
+      text += `Keep from @video1: ${keepList.join(", ") || "motion and timing"}.\n`;
+      text += `Replace using @image1: ${repList.join(", ") || "face identity"}.\n`;
+      if (notes) text += `Special Instructions: ${notes}.\n`;
+      text += `Format & Duration: ${dur}, ${aspect}. Audio: ${audio}.\n`;
+      text += `Strict Negative Constraints: Do NOT mix or blend the original person's face from @video1. No face morphing, no flickering, no blurry features, no distorted hands or extra fingers, no watermark.`;
+
+      finishOutput(text, "🔁 Ref Video Copy Prompt Ready (@video1 + @image1)", "#MotionTransfer #VideoToVideo #RunwayML #KlingAI #CharacterSwap #AIGrowthStudio");
+    }
+
+    function generateLipSyncPrompt() {
+      const lyrics = document.getElementById("songLyrics").value.trim() || "Soft romantic melody lines";
       const profile = document.getElementById("masterProfile").value.trim();
-      const dialogue = document.getElementById("dialogue").value.trim();
-      const emotion = document.getElementById("emotion").value;
-      const project = document.getElementById("projectFolder").value.trim() || "General";
+      const vibe = document.getElementById("songVibe").value;
+      const bg = document.getElementById("songBg").value;
+      const lip = document.getElementById("lipIntensity").value;
 
-      let text = "";
-      if (isBatch) {
-        text = `=== VARIATION 1: EMOTIONAL ===\n${buildPrompt(mode, "Warm genuine smile, cozy heartwarming mood")}\n\n` +
-               `=== VARIATION 2: HEROIC ===\n${buildPrompt(mode, "Intense heroic stare, dramatic high-contrast mood")}\n\n` +
-               `=== VARIATION 3: VINTAGE ===\n${buildPrompt(mode, "Nostalgic teary-eyed, melancholic emotional mood")}`;
-      } else {
-        text = buildPrompt(mode);
-      }
+      let text = `[SONG LIP-SYNC VIDEO | Kling AI / Hedra]\n`;
+      if (profile) text += `Singer Profile: ${profile}.\n`;
+      text += `Lyrics to Lip-Sync: "${lyrics}"\n`;
+      text += `Performance & Lip-Sync: ${lip}. Accurate mouth synchronization matching every sung syllable and beat.\n`;
+      text += `Emotion & Vibe: ${vibe}.\nSetting & Lighting: ${bg}, soft rim light highlighting face.\n`;
+      text += `Camera: Steady medium close-up 50mm portrait framing centered in 9:16 vertical safe-zone.\n`;
+      text += `Identity Constraint: Maintain exact facial identity from reference photo. No mouth distortion or face morphing.`;
 
-      lastGenerated = text;
-      document.getElementById("resultEditor").value = text;
-      document.getElementById("captionResult").textContent = `${dialogue ? dialogue + " ✨\n\n" : "Cinematic AI Reel ✨\n\n"}#GoogleFlow #GoogleGemini #AIVideo #CinematicReels #AIGrowthStudio`;
-      document.getElementById("hookResult").textContent = dialogue ? `"${dialogue.slice(0, 45)}..."` : `"Wait till the last 3 seconds... 🔥"`;
-      document.getElementById("musicResult").textContent = emotion.includes("Heroic")
-        ? "Deep Bass Drop + subtle whoosh SFX"
-        : emotion.includes("Nostalgic") ? "90s Retro Flute / Lo-Fi Rain SFX" : "Warm Acoustic Instrumental";
-
-      let score = 60 + (rawIdea.length > 15 ? 15 : 0) + (profile ? 10 : 0) + (dialogue ? 10 : 0) + (extractedPalette ? 5 : 0);
-      document.getElementById("scorePill").textContent = `${score} / 100`;
-      document.getElementById("doctorMsg").textContent = score >= 90 ? "✅ Cinema-Ready V8 Prompt!" : "💡 Tip: Add Profile/Dialogue/Palette for 100/100.";
-
-      saveToHistory(text, false, project);
-      openTab('output');
-      document.getElementById("qrBox").style.display = "none";
+      finishOutput(text, "🎤 Lip-Sync Prompt Ready (Upload MP3 in Kling/Hedra)", "#LipSyncAI #KlingAI #Hedra #BollywoodReels #AISinging #AIGrowthStudio");
     }
 
-    function switchFormat(target) {
-      const map = { flow: "Google Flow (Veo)", gemini: "Google Gemini (Image)", runway: "Runway / Kling (Video)" };
-      const text = buildPrompt(map[target]);
-      lastGenerated = text;
+    function finishOutput(text, msg, tags) {
       document.getElementById("resultEditor").value = text;
-    }
-
-    function resetOutput() {
-      if (lastGenerated) document.getElementById("resultEditor").value = lastGenerated;
+      document.getElementById("doctorMsg").textContent = msg;
+      document.getElementById("scorePill").textContent = "100 / 100";
+      document.getElementById("captionResult").textContent = `Creating magic with AI! ✨🎬\n\n${tags}`;
+      saveToHistory(text, false, document.getElementById("projectFolder").value.trim() || "General");
+      openTab("output");
     }
 
     function copyText(id, btn) {
       const el = document.getElementById(id);
       navigator.clipboard.writeText(el.value !== undefined ? el.value : el.textContent);
-      if (btn) {
-        const old = btn.textContent; btn.textContent = "✅ Copied!";
-        setTimeout(() => btn.textContent = old, 1400);
-      }
+      if (btn) { const old = btn.textContent; btn.textContent = "✅ Copied!"; setTimeout(() => btn.textContent = old, 1400); }
     }
 
     function copyAndOpen(url) {
@@ -578,81 +556,44 @@
       window.open(url, "_blank");
     }
 
-    function toggleQR() {
-      const box = document.getElementById("qrBox");
-      if (box.style.display === "block") { box.style.display = "none"; return; }
-      const txt = document.getElementById("resultEditor").value.slice(0, 600);
-      document.getElementById("qrImg").src = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(txt)}`;
-      box.style.display = "block";
-    }
-
     function shareWhatsApp() { window.open(`https://wa.me/?text=${encodeURIComponent(document.getElementById("resultEditor").value)}`, "_blank"); }
     function downloadTxt() {
       const a = document.createElement("a");
       a.href = URL.createObjectURL(new Blob([document.getElementById("resultEditor").value], { type: "text/plain" }));
-      a.download = "ai-growth-studio-v8-prompt.txt";
+      a.download = "ai-growth-studio-v10-prompt.txt";
       a.click();
     }
 
-    function getHistory() { return JSON.parse(localStorage.getItem("ags_v8_history") || "[]"); }
+    function getHistory() { return JSON.parse(localStorage.getItem("ags_v10_history") || "[]"); }
     function saveToHistory(text, isFav, project) {
       let list = getHistory();
-      list.unshift({ text, isFav, project: project || "General", time: new Date().toLocaleTimeString() });
-      localStorage.setItem("ags_v8_history", JSON.stringify(list.slice(0, 25)));
+      list.unshift({ text, isFav, project, time: new Date().toLocaleTimeString() });
+      localStorage.setItem("ags_v10_history", JSON.stringify(list.slice(0, 25)));
       renderHistory();
     }
     function saveFavorite() {
-      const text = document.getElementById("resultEditor").value;
-      if (!text) return;
-      saveToHistory(text, true, document.getElementById("projectFolder").value.trim() || "Favorites");
+      saveToHistory(document.getElementById("resultEditor").value, true, "Favorites");
       alert("Saved to Favorites ⭐");
     }
     function reusePrompt(idx) {
-      const item = getHistory()[idx];
-      if (!item) return;
-      lastGenerated = item.text;
-      document.getElementById("resultEditor").value = item.text;
-      openTab('output');
+      document.getElementById("resultEditor").value = getHistory()[idx].text;
+      openTab("output");
     }
-    function clearHistory() { localStorage.removeItem("ags_v8_history"); renderHistory(); }
+    function clearHistory() { localStorage.removeItem("ags_v10_history"); renderHistory(); }
     function exportBackup() {
       const a = document.createElement("a");
       a.href = URL.createObjectURL(new Blob([JSON.stringify(getHistory(), null, 2)], { type: "application/json" }));
-      a.download = "ai-growth-studio-v8-backup.json";
+      a.download = "ai-growth-studio-v10-backup.json";
       a.click();
-    }
-    function importBackup(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-      const r = new FileReader();
-      r.onload = () => { localStorage.setItem("ags_v8_history", r.result); renderHistory(); alert("Backup Restored!"); };
-      r.readAsText(file);
     }
     function renderHistory() {
       const q = (document.getElementById("searchVault").value || "").toLowerCase();
-      const filter = document.getElementById("filterVault").value;
-      const all = getHistory();
-      const html = all.map((i, idx) => ({ ...i, idx })).filter(i => {
-        if (filter === "fav" && !i.isFav) return false;
-        if (q && !(i.text.toLowerCase().includes(q) || (i.project || "").toLowerCase().includes(q))) return false;
-        return true;
-      }).map(i => `
-        <div class="history-item">
-          <div class="history-head">
-            <strong>${i.isFav ? "⭐" : "🕘"} [${i.project || "General"}] • ${i.time}</strong>
-            <button class="chip-btn" onclick="reusePrompt(${i.idx})">🔄 Reuse</button>
-          </div>
-          <pre>${i.text}</pre>
-        </div>
-      `).join("");
-      document.getElementById("historyList").innerHTML = html || `<p style="font-size:12px; color:var(--muted);">No matching prompts found.</p>`;
+      const html = getHistory().map((i, idx) => ({ ...i, idx }))
+        .filter(i => !q || i.text.toLowerCase().includes(q))
+        .map(i => `<div class="history-item"><div class="history-head"><strong>${i.isFav ? "⭐" : "🕘"} [${i.project}] • ${i.time}</strong><button class="chip-btn" onclick="reusePrompt(${i.idx})">🔄 Reuse</button></div><pre>${i.text}</pre></div>`)
+        .join("");
+      document.getElementById("historyList").innerHTML = html || `<p style="font-size:12px; color:var(--muted);">No saved prompts yet.</p>`;
     }
-
-    document.addEventListener("keydown", (e) => {
-      if (e.ctrlKey && e.key === "Enter") { e.preventDefault(); generatePrompt(false); }
-      if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === "c") { e.preventDefault(); copyText("resultEditor"); }
-    });
-
     renderHistory();
   </script>
 </body>
