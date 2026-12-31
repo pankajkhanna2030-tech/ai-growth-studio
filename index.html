@@ -4,7 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#070d1a" />
-  <title>AI Growth Studio V11 Ultimate</title>
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="AI Growth Studio" />
+  <title>AI Growth Studio V13 Ultimate</title>
   <style>
     :root {
       --bg: #070d1a;
@@ -46,7 +49,7 @@
       flex-wrap: wrap; gap: 10px; margin-bottom: 12px;
     }
     h1 { margin: 0; font-size: 21px; color: var(--accent); display: flex; align-items: center; gap: 8px; }
-    .badge { font-size: 10px; background: linear-gradient(90deg, #8b5cf6, #ec4899, #38bdf8); color: #fff; padding: 2px 8px; border-radius: 10px; font-weight: 800; }
+    .badge { font-size: 10px; background: linear-gradient(90deg, #22c55e, #38bdf8, #8b5cf6); color: #fff; padding: 2px 8px; border-radius: 10px; font-weight: 800; }
     .top-actions { display: flex; gap: 6px; flex-wrap: wrap; }
     .chip-btn {
       padding: 6px 11px; font-size: 12px; font-weight: 600; background: var(--input-bg);
@@ -75,12 +78,12 @@
       font-size: 11.5px; font-weight: 700; color: var(--accent); text-transform: uppercase;
     }
     label { display: block; margin: 8px 0 4px; font-size: 12px; font-weight: 600; }
-    textarea, select, input[type="text"] {
+    textarea, select, input[type="text"], input[type="file"] {
       width: 100%; padding: 9px 11px; border-radius: 9px; border: 1px solid var(--border);
       background: var(--input-bg); color: var(--text); font-size: 13px;
     }
     textarea { min-height: 70px; resize: vertical; }
-    #resultEditor { min-height: 200px; line-height: 1.5; border-color: var(--accent); }
+    #resultEditor { min-height: 195px; line-height: 1.5; border-color: var(--accent); }
     .input-with-btn { display: flex; gap: 6px; }
     .icon-btn {
       padding: 0 12px; border-radius: 9px; border: 1px solid var(--border);
@@ -111,6 +114,14 @@
       margin: 0; padding: 12px; background: var(--input-bg); border: 1px solid var(--border);
       border-radius: 10px; white-space: pre-wrap; font-size: 12.5px; line-height: 1.5; color: var(--text);
     }
+    .frames-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px;
+    }
+    .frame-card {
+      background: var(--input-bg); border: 1px solid var(--border); border-radius: 10px;
+      padding: 6px; text-align: center; font-size: 11px;
+    }
+    .frame-card img { width: 100%; border-radius: 6px; display: block; margin-bottom: 5px; max-height: 140px; object-fit: cover; }
     .safezone {
       width: 180px; height: 310px; border: 2px solid var(--border); border-radius: 16px;
       position: relative; background: linear-gradient(160deg, #1e293b, #0f172a);
@@ -138,9 +149,10 @@
     .history-item pre { border: none; padding: 4px 0 0; color: var(--muted); max-height: 75px; overflow: hidden; }
     .history-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
     .tip-box {
-      padding: 10px 12px; border-radius: 10px; background: rgba(139, 92, 246, 0.12);
-      border: 1px dashed var(--purple); font-size: 12px; color: var(--text); margin-bottom: 12px;
+      padding: 10px 12px; border-radius: 10px; background: rgba(34, 197, 94, 0.1);
+      border: 1px dashed var(--success); font-size: 12px; color: var(--text); margin-bottom: 12px;
     }
+    .meta-badge { margin-top: 6px; font-size: 12px; color: var(--accent); font-weight: 600; }
     .bottom-nav {
       position: fixed; bottom: 0; left: 0; right: 0; background: var(--card);
       border-top: 1px solid var(--border); display: none; justify-content: space-around;
@@ -151,7 +163,7 @@
     .timer-badge { font-size: 11px; color: var(--accent); font-weight: 600; float: right; }
     footer { margin-top: 18px; text-align: center; font-size: 11.5px; color: var(--muted); }
     @media (max-width: 720px) {
-      .row, .row-3, .output-grid { grid-template-columns: 1fr; }
+      .row, .row-3, .output-grid, .frames-grid { grid-template-columns: 1fr; }
       .tabs { display: none; }
       .bottom-nav { display: flex; }
     }
@@ -160,7 +172,7 @@
 <body>
   <div class="container">
     <div class="header">
-      <h1>AI Growth Studio <span class="badge">V11 ULTIMATE</span></h1>
+      <h1>AI Growth Studio <span class="badge">V13 ULTIMATE</span></h1>
       <div class="top-actions">
         <button class="chip-btn" onclick="toggleTheme()" id="themeBtn">☀️ Light</button>
         <button class="chip-btn" onclick="toggleLang()" id="langBtn">हिंदी</button>
@@ -169,9 +181,9 @@
 
     <div class="tabs">
       <button class="tab-btn active" data-tab="create" onclick="openTab('create')">1. Video / Image</button>
-      <button class="tab-btn" data-tab="refcopy" onclick="openTab('refcopy')">🔁 2. Ref Copy & Link</button>
+      <button class="tab-btn" data-tab="refcopy" onclick="openTab('refcopy')">🔁 2. Ref Copy & Frames</button>
       <button class="tab-btn" data-tab="lipsync" onclick="openTab('lipsync')">🎤 3. Song Lip-Sync</button>
-      <button class="tab-btn" data-tab="output" onclick="openTab('output')">4. Output & Tools</button>
+      <button class="tab-btn" data-tab="output" onclick="openTab('output')">4. Output & Edit Sheet</button>
       <button class="tab-btn" data-tab="vault" onclick="openTab('vault')">5. Vault</button>
     </div>
 
@@ -250,30 +262,26 @@
       <button class="btn-primary" onclick="generateNormalPrompt()">🚀 Generate Video / Image Prompt</button>
     </div>
 
-    <!-- TAB 2: REF VIDEO COPY & LINK-TO-PROMPT -->
+    <!-- TAB 2: REF VIDEO COPY + FRAME EXTRACTOR -->
     <div id="tab-refcopy" class="tab-pane">
       <div class="tip-box">
-        <strong>Two Modes:</strong><br />
-        1) Neeche koi bhi <strong>Instagram Reel / YouTube / Facebook</strong> link daal kar <strong>Reverse-Engineering Prompt</strong> banayein aur Gemini/AI Studio mein paste karein.<br />
-        2) Ya <strong>@video1 + @image1</strong> options se direct <strong>Motion Transfer / Character Swap</strong> prompt banayein.
+        <strong>Smart Offline Video Reader:</strong> Apna saved/screen-recorded video select karein—ye uska <strong>exact duration & ratio</strong> read karega aur <strong>Start, Middle, End ke 3 PNG screenshots</strong> apne aap nikal dega!
       </div>
 
-      <div class="group-title">🔗 Video Link → Exact Prompt (Reverse-Engineer)</div>
-      <div class="input-with-btn" style="margin-bottom:12px;">
-        <input type="text" id="refVideoUrl" placeholder="Paste Instagram Reel / YouTube / Facebook / MP4 link here..." />
-        <button class="icon-btn" onclick="generateLinkToPrompt()" style="background:var(--accent); color:#0f172a; border:none;">⚡ Link Prompt</button>
-      </div>
+      <div class="group-title">📂 Upload Reference Video (Auto-Reads Specs & Extracts 3 Frames)</div>
+      <input type="file" id="refVideoFile" accept="video/*" onchange="readRefVideoAndFrames(event)" />
+      <div id="videoMeta" class="meta-badge">Koi reference video select karein...</div>
+      <div id="framesBox" class="frames-grid"></div>
 
-      <div class="group-title">🎥 Direct Motion Transfer (@video1 + @image1)</div>
+      <div class="group-title">🎥 Motion Transfer Settings (@video1 + @image1 / @image2)</div>
       <div class="row-3">
         <div>
           <label>Reference Video Duration</label>
           <select id="refDuration">
+            <option value="Exact full duration of @video1">Full Length (@video1)</option>
             <option value="5 seconds">5 Seconds</option>
             <option value="10 seconds">10 Seconds</option>
-            <option value="10.9 seconds">10.9 Seconds</option>
             <option value="15 seconds">15 Seconds</option>
-            <option value="Exact full duration of @video1">Full Length (@video1)</option>
           </select>
         </div>
         <div>
@@ -292,26 +300,29 @@
         </div>
       </div>
 
-      <div class="group-title">Keep Exactly from Reference Video (@video1)</div>
+      <div class="group-title">Keep from @video1</div>
       <div class="check-grid">
         <label><input type="checkbox" id="kCam" checked /> Camera motion & angles</label>
-        <label><input type="checkbox" id="kBody" checked /> Body movement & choreography</label>
-        <label><input type="checkbox" id="kExpr" checked /> Facial expressions & head turns</label>
-        <label><input type="checkbox" id="kBg" checked /> Exact background & environment</label>
-        <label><input type="checkbox" id="kLight" checked /> Lighting, physics & VFX</label>
+        <label><input type="checkbox" id="kBody" checked /> Body movement & pose</label>
+        <label><input type="checkbox" id="kExpr" checked /> Facial expressions</label>
+        <label><input type="checkbox" id="kBg" checked /> Background & lighting</label>
       </div>
 
-      <div class="group-title">Replace Subject Using Reference Image (@image1)</div>
+      <div class="group-title">Dual Reference Lock (@image1 & @image2)</div>
       <div class="check-grid">
-        <label><input type="checkbox" id="rFace" checked /> Exact face identity & structure</label>
-        <label><input type="checkbox" id="rHair" checked /> Exact hairstyle & facial details</label>
-        <label><input type="checkbox" id="rOutfit" checked /> Exact outfit from @image1</label>
+        <label><input type="checkbox" id="rFace" checked /> Exact face from @image1</label>
+        <label><input type="checkbox" id="rHair" checked /> Hairstyle/beard from @image1</label>
+        <label><input type="checkbox" id="rOutfit" checked /> Outfit from @image1</label>
+        <label><input type="checkbox" id="rDual" /> Use @image2 for outfit/background</label>
       </div>
 
-      <label>Special Outfit / Shot Notes (Optional)</label>
-      <input type="text" id="refNotes" placeholder="Example: Retain only the dark jacket/blazer carried over the shoulder from @video1" />
+      <label>Auto-Detected Specs / Special Notes</label>
+      <input type="text" id="refNotes" placeholder="Example: Retain jacket from @video1" />
 
-      <button class="btn-primary btn-purple" onclick="generateRefCopyPrompt()">🔁 Generate Exact Ref Video Copy Prompt</button>
+      <div class="row">
+        <button class="btn-primary btn-purple" onclick="generateRefCopyPrompt()">🔁 Generate @video1 + @image1 Prompt</button>
+        <button class="btn-primary" style="background:var(--success); color:#052e16;" onclick="generateReverseAnalysisPrompt()">🔍 Generate Gemini Analysis Prompt</button>
+      </div>
     </div>
 
     <!-- TAB 3: SONG LIP-SYNC -->
@@ -321,6 +332,10 @@
         <button class="tpl-btn tpl-pink" onclick="loadSongPreset('sad')">🌧️ Sad Soulful</button>
         <button class="tpl-btn tpl-pink" onclick="loadSongPreset('retro')">🎵 90s Retro</button>
       </div>
+
+      <label>Optional: Upload Song / Audio Clip (MP3/WAV) to Auto-Check Duration</label>
+      <input type="file" accept="audio/*" onchange="readAudioMeta(event)" />
+      <div id="audioMeta" class="meta-badge"></div>
 
       <label>Paste Song Lyrics (Hindi / English) <span class="timer-badge" id="songTimer">0 words ≈ 0s</span></label>
       <div class="input-with-btn">
@@ -366,6 +381,10 @@
 
       <div class="output-grid">
         <div>
+          <div class="action-grid" style="margin-top:0; margin-bottom:8px;">
+            <button class="chip-btn" onclick="shortenPrompt()">✂️ Shorten for AI Video</button>
+            <button class="chip-btn" onclick="resetPrompt()">↩️ Restore Full</button>
+          </div>
           <textarea id="resultEditor" placeholder="Generate a prompt from Tab 1, 2, or 3..."></textarea>
           <div class="action-grid">
             <button class="btn-sm btn-copy" onclick="copyText('resultEditor', this)">📋 Copy Prompt</button>
@@ -393,8 +412,16 @@
         </div>
       </div>
 
-      <label style="margin-top:14px;">📱 Auto Caption & Trending Hashtags</label>
-      <pre id="captionResult"></pre>
+      <div class="row" style="margin-top:14px;">
+        <div>
+          <label>🎬 CapCut / VN Edit Sheet</label>
+          <pre id="editSheet"></pre>
+        </div>
+        <div>
+          <label>📱 Auto Caption & Hashtags</label>
+          <pre id="captionResult"></pre>
+        </div>
+      </div>
     </div>
 
     <!-- TAB 5: VAULT -->
@@ -407,12 +434,12 @@
       <div id="historyList"></div>
     </div>
 
-    <footer><strong>AI Growth Studio V11 Ultimate</strong> • Link-to-Prompt + Ref Copy + Lip-Sync</footer>
+    <footer><strong>AI Growth Studio V13 Ultimate</strong> • Frame Extractor + Dual Ref + Edit Sheet</footer>
   </div>
 
   <nav class="bottom-nav">
     <button class="active" data-tab="create" onclick="openTab('create')">✨ Create</button>
-    <button data-tab="refcopy" onclick="openTab('refcopy')">🔁 Ref/Link</button>
+    <button data-tab="refcopy" onclick="openTab('refcopy')">🔁 Frames</button>
     <button data-tab="lipsync" onclick="openTab('lipsync')">🎤 Lip-Sync</button>
     <button data-tab="output" onclick="openTab('output')">🎬 Output</button>
     <button data-tab="vault" onclick="openTab('vault')">📁 Vault</button>
@@ -420,6 +447,9 @@
 
   <script>
     let currentLang = "en";
+    let loadedVideoSpecs = "";
+    let fullGeneratedBackup = "";
+
     document.getElementById("masterProfile").value = localStorage.getItem("ags_profile") || "";
     function saveProfile() { localStorage.setItem("ags_profile", document.getElementById("masterProfile").value); }
 
@@ -427,6 +457,59 @@
       document.querySelectorAll(".tab-pane").forEach(p => p.classList.remove("active"));
       document.querySelectorAll("[data-tab]").forEach(b => b.classList.toggle("active", b.dataset.tab === name));
       document.getElementById("tab-" + name).classList.add("active");
+    }
+
+    function readAudioMeta(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const a = new Audio();
+      a.preload = "metadata";
+      a.onloadedmetadata = () => {
+        const dur = a.duration.toFixed(1);
+        document.getElementById("audioMeta").textContent = `✅ Audio Loaded: ${dur}s (Recommended clip for Kling/Hedra: ${Math.min(10, Math.round(a.duration))}s)`;
+      };
+      a.src = URL.createObjectURL(file);
+    }
+
+    function readRefVideoAndFrames(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const url = URL.createObjectURL(file);
+      const v = document.createElement("video");
+      v.muted = true;
+      v.src = url;
+      v.onloadedmetadata = () => {
+        const dur = v.duration;
+        const w = v.videoWidth;
+        const h = v.videoHeight;
+        const ratio = h > w ? "9:16 vertical, 30 FPS" : "16:9 widescreen, 24 FPS";
+        loadedVideoSpecs = `Duration: ${dur.toFixed(1)}s, Resolution: ${w}x${h} (${ratio})`;
+        document.getElementById("videoMeta").textContent = `✅ Loaded: ${dur.toFixed(1)}s | ${w}x${h} (${ratio})`;
+        document.getElementById("refNotes").value = loadedVideoSpecs;
+
+        const times = [
+          { label: "Start (0.1s)", t: Math.min(0.1, dur * 0.05) },
+          { label: `Mid (${(dur/2).toFixed(1)}s)`, t: dur / 2 },
+          { label: `End (${Math.max(0.2, dur-0.2).toFixed(1)}s)`, t: Math.max(0.2, dur - 0.2) }
+        ];
+        const box = document.getElementById("framesBox");
+        box.innerHTML = "";
+
+        const captureNext = (i) => {
+          if (i >= times.length) { URL.revokeObjectURL(url); return; }
+          v.currentTime = times[i].t;
+          v.onseeked = () => {
+            const c = document.createElement("canvas");
+            c.width = v.videoWidth;
+            c.height = v.videoHeight;
+            c.getContext("2d").drawImage(v, 0, 0, c.width, c.height);
+            const dataUrl = c.toDataURL("image/png");
+            box.innerHTML += `<div class="frame-card"><img src="${dataUrl}" /><div>${times[i].label}</div><a href="${dataUrl}" download="ref-frame-${i+1}.png" style="color:var(--accent); font-weight:700; text-decoration:none;">⬇️ Save PNG</a></div>`;
+            captureNext(i + 1);
+          };
+        };
+        captureNext(0);
+      };
     }
 
     const presets = {
@@ -499,33 +582,6 @@
       finishOutput(text, "Cinema-Ready Video/Image Prompt", "#GoogleFlow #GoogleGemini #AIVideo #CinematicReels #AIGrowthStudio");
     }
 
-    function generateLinkToPrompt() {
-      const url = document.getElementById("refVideoUrl").value.trim();
-      if (!url) { alert("Pehle koi video link paste karein!"); return; }
-
-      let platform = "Online Video";
-      let aspect = "9:16 vertical, 1080x1920, 30 FPS";
-      if (url.includes("instagram.com")) platform = "Instagram Reel";
-      else if (url.includes("youtube.com/shorts")) platform = "YouTube Shorts";
-      else if (url.includes("youtube.com") || url.includes("youtu.be")) {
-        platform = "YouTube Video";
-        aspect = "16:9 widescreen, 1920x1080, 24 FPS";
-      } else if (url.includes("facebook.com") || url.includes("fb.watch")) platform = "Facebook Reel/Video";
-
-      const text = `[VIDEO-TO-PROMPT REVERSE ENGINEERING | ${platform}]\n` +
-        `Reference Video Link: ${url}\n\n` +
-        `Task for AI (Gemini / AI Studio): Analyze this video closely and generate a complete, frame-by-frame / shot-by-shot recreation prompt so I can recreate the same style, camera work, pacing, lighting, and energy with my own reference photo (@image1).\n\n` +
-        `Include in the output:\n` +
-        `1. Exact scene-by-scene timestamps (0s to end)\n` +
-        `2. Camera angles, lens type & motion for each cut\n` +
-        `3. Lighting, color grading & mood\n` +
-        `4. Subject pose, expression & clothing rules (replace face with @image1)\n` +
-        `5. Format: ${aspect}\n` +
-        `6. Strict negative constraints (no face morphing, no blur, no extra fingers, no watermark).`;
-
-      finishOutput(text, `🔗 ${platform} Reverse-Prompt Ready — Copy & Open Gemini!`, "#VideoToPrompt #AIVideo #GoogleGemini #ReelsClone #AIGrowthStudio");
-    }
-
     function generateRefCopyPrompt() {
       const dur = document.getElementById("refDuration").value;
       const aspect = document.getElementById("refAspect").value;
@@ -533,26 +589,35 @@
       const notes = document.getElementById("refNotes").value.trim();
 
       const keepList = [];
-      if (document.getElementById("kCam").checked) keepList.push("exact camera motion, angles, and shot transitions");
-      if (document.getElementById("kBody").checked) keepList.push("exact body movement, pose, and choreography");
-      if (document.getElementById("kExpr").checked) keepList.push("exact facial expressions and head turns");
-      if (document.getElementById("kBg").checked) keepList.push("exact background environment and framing");
-      if (document.getElementById("kLight").checked) keepList.push("exact lighting, cloth physics, and VFX effects");
+      if (document.getElementById("kCam").checked) keepList.push("camera motion & angles");
+      if (document.getElementById("kBody").checked) keepList.push("body movement & pose");
+      if (document.getElementById("kExpr").checked) keepList.push("facial expressions");
+      if (document.getElementById("kBg").checked) keepList.push("background & lighting");
 
       const repList = [];
-      if (document.getElementById("rFace").checked) repList.push("exact facial identity, structure, and features");
-      if (document.getElementById("rHair").checked) repList.push("exact hairstyle and facial details");
-      if (document.getElementById("rOutfit").checked) repList.push("exact clothing/outfit");
+      if (document.getElementById("rFace").checked) repList.push("exact face identity from @image1");
+      if (document.getElementById("rHair").checked) repList.push("hairstyle/beard from @image1");
+      if (document.getElementById("rOutfit").checked) repList.push("outfit from @image1");
+      if (document.getElementById("rDual").checked) repList.push("outfit/background from @image2");
 
-      let text = `[REFERENCE VIDEO MOTION TRANSFER & CHARACTER REPLACEMENT | @video1 + @image1]\n`;
-      text += `Task: Recreate @video1 with the main person replaced exclusively by the subject from @image1.\n`;
-      text += `Keep from @video1: ${keepList.join(", ") || "motion and timing"}.\n`;
-      text += `Replace using @image1: ${repList.join(", ") || "face identity"}.\n`;
-      if (notes) text += `Special Instructions: ${notes}.\n`;
-      text += `Format & Duration: ${dur}, ${aspect}. Audio: ${audio}.\n`;
-      text += `Strict Negative Constraints: Do NOT mix or blend the original person's face from @video1. No face morphing, no flickering, no blurry features, no distorted hands or extra fingers, no watermark.`;
+      let text = `[REFERENCE VIDEO MOTION TRANSFER | @video1 + @image1${document.getElementById("rDual").checked ? " + @image2" : ""}]\n`;
+      text += `Keep from @video1: ${keepList.join(", ") || "motion & timing"}.\n`;
+      text += `Replace using: ${repList.join(", ") || "face from @image1"}.\n`;
+      if (notes) text += `Specs & Notes: ${notes}.\n`;
+      text += `Format: ${dur}, ${aspect}. Audio: ${audio}.\n`;
+      text += `Negative: No mixing original face, no morphing, no blur, no extra fingers, no watermark.`;
 
-      finishOutput(text, "🔁 Ref Video Copy Prompt Ready (@video1 + @image1)", "#MotionTransfer #VideoToVideo #RunwayML #KlingAI #CharacterSwap #AIGrowthStudio");
+      finishOutput(text, "🔁 Ref Video Copy Prompt Ready!", "#MotionTransfer #RunwayML #KlingAI #AIGrowthStudio");
+    }
+
+    function generateReverseAnalysisPrompt() {
+      const specs = loadedVideoSpecs || document.getElementById("refAspect").value;
+      const text = `[VIDEO ANALYSIS PROMPT — Upload Extracted PNG Frames / Video in Gemini]\n` +
+        `Specs: ${specs}\n\n` +
+        `Analyze the attached reference frames/video and write a shot-by-shot recreation prompt so I can recreate the same style with my photo (@image1).\n` +
+        `Include: 1) Timestamps, 2) Camera & lens, 3) Lighting & mood, 4) Subject pose/expression, 5) Strict negative constraints.`;
+
+      finishOutput(text, "🔍 Upload saved PNG frames + paste in Gemini!", "#VideoToPrompt #GoogleGemini #AIGrowthStudio");
     }
 
     function generateLipSyncPrompt() {
@@ -562,24 +627,41 @@
       const bg = document.getElementById("songBg").value;
       const lip = document.getElementById("lipIntensity").value;
 
-      let text = `[SONG LIP-SYNC VIDEO | Kling AI / Hedra]\n`;
-      if (profile) text += `Singer Profile: ${profile}.\n`;
-      text += `Lyrics to Lip-Sync: "${lyrics}"\n`;
-      text += `Performance & Lip-Sync: ${lip}. Accurate mouth synchronization matching every sung syllable and beat.\n`;
-      text += `Emotion & Vibe: ${vibe}.\nSetting & Lighting: ${bg}, soft rim light highlighting face.\n`;
-      text += `Camera: Steady medium close-up 50mm portrait framing centered in 9:16 vertical safe-zone.\n`;
-      text += `Identity Constraint: Maintain exact facial identity from reference photo. No mouth distortion or face morphing.`;
+      let text = `[SONG LIP-SYNC | Kling AI / Hedra]\n`;
+      if (profile) text += `Singer: ${profile}.\n`;
+      text += `Lyrics: "${lyrics}"\nPerformance: ${lip}.\nVibe: ${vibe}.\nSetting: ${bg}.\nCamera: Steady 50mm close-up, 9:16 vertical.\nIdentity: Lock face from reference photo. No mouth distortion.`;
 
-      finishOutput(text, "🎤 Lip-Sync Prompt Ready (Upload MP3 in Kling/Hedra)", "#LipSyncAI #KlingAI #Hedra #BollywoodReels #AISinging #AIGrowthStudio");
+      finishOutput(text, "🎤 Lip-Sync Prompt Ready!", "#LipSyncAI #KlingAI #Hedra #BollywoodReels #AIGrowthStudio");
     }
 
     function finishOutput(text, msg, tags) {
+      fullGeneratedBackup = text;
       document.getElementById("resultEditor").value = text;
       document.getElementById("doctorMsg").textContent = msg;
       document.getElementById("scorePill").textContent = "100 / 100";
       document.getElementById("captionResult").textContent = `Creating magic with AI! ✨🎬\n\n${tags}`;
+      document.getElementById("editSheet").textContent =
+        `0.0s–2.5s: Slow-mo zoom-in + smooth fade-in\n` +
+        `2.5s–5.0s: Beat cut + subtle flash/shake transition\n` +
+        `5.0s–End: Hold heroic frame, gentle vignette\n` +
+        `Audio: Sync peak beat at 2.5s + light whoosh SFX`;
       saveToHistory(text, false, document.getElementById("projectFolder").value.trim() || "General");
       openTab("output");
+    }
+
+    function shortenPrompt() {
+      const txt = document.getElementById("resultEditor").value;
+      if (!txt) return;
+      const compact = txt.split("\n").map(l => l.trim()).filter(Boolean).slice(0, 4).join(" ") + " 9:16 vertical, photorealistic, keep exact face from reference.";
+      document.getElementById("resultEditor").value = compact;
+      document.getElementById("doctorMsg").textContent = "✂️ Shortened for Runway / Kling limits!";
+    }
+
+    function resetPrompt() {
+      if (fullGeneratedBackup) {
+        document.getElementById("resultEditor").value = fullGeneratedBackup;
+        document.getElementById("doctorMsg").textContent = "↩️ Full Prompt Restored";
+      }
     }
 
     function copyText(id, btn) {
@@ -597,15 +679,15 @@
     function downloadTxt() {
       const a = document.createElement("a");
       a.href = URL.createObjectURL(new Blob([document.getElementById("resultEditor").value], { type: "text/plain" }));
-      a.download = "ai-growth-studio-v11-prompt.txt";
+      a.download = "ai-growth-studio-v13-prompt.txt";
       a.click();
     }
 
-    function getHistory() { return JSON.parse(localStorage.getItem("ags_v11_history") || "[]"); }
+    function getHistory() { return JSON.parse(localStorage.getItem("ags_v13_history") || "[]"); }
     function saveToHistory(text, isFav, project) {
       let list = getHistory();
       list.unshift({ text, isFav, project, time: new Date().toLocaleTimeString() });
-      localStorage.setItem("ags_v11_history", JSON.stringify(list.slice(0, 25)));
+      localStorage.setItem("ags_v13_history", JSON.stringify(list.slice(0, 25)));
       renderHistory();
     }
     function saveFavorite() {
@@ -613,14 +695,15 @@
       alert("Saved to Favorites ⭐");
     }
     function reusePrompt(idx) {
-      document.getElementById("resultEditor").value = getHistory()[idx].text;
+      fullGeneratedBackup = getHistory()[idx].text;
+      document.getElementById("resultEditor").value = fullGeneratedBackup;
       openTab("output");
     }
-    function clearHistory() { localStorage.removeItem("ags_v11_history"); renderHistory(); }
+    function clearHistory() { localStorage.removeItem("ags_v13_history"); renderHistory(); }
     function exportBackup() {
       const a = document.createElement("a");
       a.href = URL.createObjectURL(new Blob([JSON.stringify(getHistory(), null, 2)], { type: "application/json" }));
-      a.download = "ai-growth-studio-v11-backup.json";
+      a.download = "ai-growth-studio-v13-backup.json";
       a.click();
     }
     function renderHistory() {
