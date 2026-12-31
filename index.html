@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#070d1a" />
-  <title>AI Growth Studio V10 Pro</title>
+  <title>AI Growth Studio V11 Ultimate</title>
   <style>
     :root {
       --bg: #070d1a;
@@ -46,7 +46,7 @@
       flex-wrap: wrap; gap: 10px; margin-bottom: 12px;
     }
     h1 { margin: 0; font-size: 21px; color: var(--accent); display: flex; align-items: center; gap: 8px; }
-    .badge { font-size: 10px; background: linear-gradient(90deg, #8b5cf6, #38bdf8); color: #fff; padding: 2px 8px; border-radius: 10px; font-weight: 800; }
+    .badge { font-size: 10px; background: linear-gradient(90deg, #8b5cf6, #ec4899, #38bdf8); color: #fff; padding: 2px 8px; border-radius: 10px; font-weight: 800; }
     .top-actions { display: flex; gap: 6px; flex-wrap: wrap; }
     .chip-btn {
       padding: 6px 11px; font-size: 12px; font-weight: 600; background: var(--input-bg);
@@ -80,11 +80,12 @@
       background: var(--input-bg); color: var(--text); font-size: 13px;
     }
     textarea { min-height: 70px; resize: vertical; }
-    #resultEditor { min-height: 190px; line-height: 1.5; border-color: var(--accent); }
+    #resultEditor { min-height: 200px; line-height: 1.5; border-color: var(--accent); }
     .input-with-btn { display: flex; gap: 6px; }
     .icon-btn {
       padding: 0 12px; border-radius: 9px; border: 1px solid var(--border);
       background: var(--input-bg); color: var(--text); cursor: pointer; font-size: 13px; font-weight: 600;
+      white-space: nowrap;
     }
     .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
@@ -159,7 +160,7 @@
 <body>
   <div class="container">
     <div class="header">
-      <h1>AI Growth Studio <span class="badge">V10 PRO</span></h1>
+      <h1>AI Growth Studio <span class="badge">V11 ULTIMATE</span></h1>
       <div class="top-actions">
         <button class="chip-btn" onclick="toggleTheme()" id="themeBtn">☀️ Light</button>
         <button class="chip-btn" onclick="toggleLang()" id="langBtn">हिंदी</button>
@@ -168,7 +169,7 @@
 
     <div class="tabs">
       <button class="tab-btn active" data-tab="create" onclick="openTab('create')">1. Video / Image</button>
-      <button class="tab-btn" data-tab="refcopy" onclick="openTab('refcopy')">🔁 2. Ref Video Copy</button>
+      <button class="tab-btn" data-tab="refcopy" onclick="openTab('refcopy')">🔁 2. Ref Copy & Link</button>
       <button class="tab-btn" data-tab="lipsync" onclick="openTab('lipsync')">🎤 3. Song Lip-Sync</button>
       <button class="tab-btn" data-tab="output" onclick="openTab('output')">4. Output & Tools</button>
       <button class="tab-btn" data-tab="vault" onclick="openTab('vault')">5. Vault</button>
@@ -249,12 +250,21 @@
       <button class="btn-primary" onclick="generateNormalPrompt()">🚀 Generate Video / Image Prompt</button>
     </div>
 
-    <!-- TAB 2: REF VIDEO COPY (@video1 + @image1) -->
+    <!-- TAB 2: REF VIDEO COPY & LINK-TO-PROMPT -->
     <div id="tab-refcopy" class="tab-pane">
       <div class="tip-box">
-        <strong>How to Use:</strong> Ye tab <strong>Video-to-Video / Motion Transfer</strong> prompt banata hai. Isse copy karke <strong>Runway / Kling AI / Google Flow</strong> mein apna <strong><code>@video1</code></strong> (Reference Video) aur <strong><code>@image1</code></strong> (Aapki Photo) upload karein.
+        <strong>Two Modes:</strong><br />
+        1) Neeche koi bhi <strong>Instagram Reel / YouTube / Facebook</strong> link daal kar <strong>Reverse-Engineering Prompt</strong> banayein aur Gemini/AI Studio mein paste karein.<br />
+        2) Ya <strong>@video1 + @image1</strong> options se direct <strong>Motion Transfer / Character Swap</strong> prompt banayein.
       </div>
 
+      <div class="group-title">🔗 Video Link → Exact Prompt (Reverse-Engineer)</div>
+      <div class="input-with-btn" style="margin-bottom:12px;">
+        <input type="text" id="refVideoUrl" placeholder="Paste Instagram Reel / YouTube / Facebook / MP4 link here..." />
+        <button class="icon-btn" onclick="generateLinkToPrompt()" style="background:var(--accent); color:#0f172a; border:none;">⚡ Link Prompt</button>
+      </div>
+
+      <div class="group-title">🎥 Direct Motion Transfer (@video1 + @image1)</div>
       <div class="row-3">
         <div>
           <label>Reference Video Duration</label>
@@ -282,7 +292,7 @@
         </div>
       </div>
 
-      <div class="group-title">🎥 Keep Exactly from Reference Video (@video1)</div>
+      <div class="group-title">Keep Exactly from Reference Video (@video1)</div>
       <div class="check-grid">
         <label><input type="checkbox" id="kCam" checked /> Camera motion & angles</label>
         <label><input type="checkbox" id="kBody" checked /> Body movement & choreography</label>
@@ -291,10 +301,10 @@
         <label><input type="checkbox" id="kLight" checked /> Lighting, physics & VFX</label>
       </div>
 
-      <div class="group-title">🧑 Replace Subject Using Reference Image (@image1)</div>
+      <div class="group-title">Replace Subject Using Reference Image (@image1)</div>
       <div class="check-grid">
         <label><input type="checkbox" id="rFace" checked /> Exact face identity & structure</label>
-        <label><input type="checkbox" id="rHair" checked /> Exact hairstyle & beard/makeup</label>
+        <label><input type="checkbox" id="rHair" checked /> Exact hairstyle & facial details</label>
         <label><input type="checkbox" id="rOutfit" checked /> Exact outfit from @image1</label>
       </div>
 
@@ -359,11 +369,11 @@
           <textarea id="resultEditor" placeholder="Generate a prompt from Tab 1, 2, or 3..."></textarea>
           <div class="action-grid">
             <button class="btn-sm btn-copy" onclick="copyText('resultEditor', this)">📋 Copy Prompt</button>
-            <button class="btn-sm tool-runway" onclick="copyAndOpen('https://runwayml.com/')">🎥 Copy & Open Runway</button>
-            <button class="btn-sm tool-kling" onclick="copyAndOpen('https://klingai.com/')">🎤 Copy & Open Kling</button>
+            <button class="btn-sm tool-gemini" onclick="copyAndOpen('https://gemini.google.com/')">✨ Copy & Open Gemini</button>
+            <button class="btn-sm tool-runway" onclick="copyAndOpen('https://runwayml.com/')">🎥 Runway</button>
+            <button class="btn-sm tool-kling" onclick="copyAndOpen('https://klingai.com/')">🎤 Kling</button>
           </div>
           <div class="action-grid">
-            <button class="btn-sm tool-gemini" onclick="copyAndOpen('https://gemini.google.com/')">✨ Gemini</button>
             <button class="btn-sm tool-flow" onclick="copyAndOpen('https://labs.google/fx/tools/flow')">🎬 Flow</button>
             <a class="btn-sm tool-link" href="https://www.hedra.com/" target="_blank">Hedra ↗</a>
             <button class="btn-sm btn-fav" onclick="saveFavorite()">⭐ Favorite</button>
@@ -397,12 +407,12 @@
       <div id="historyList"></div>
     </div>
 
-    <footer><strong>AI Growth Studio V10 Pro</strong> • Ref Video Copy + Lip-Sync + Video/Image Studio</footer>
+    <footer><strong>AI Growth Studio V11 Ultimate</strong> • Link-to-Prompt + Ref Copy + Lip-Sync</footer>
   </div>
 
   <nav class="bottom-nav">
     <button class="active" data-tab="create" onclick="openTab('create')">✨ Create</button>
-    <button data-tab="refcopy" onclick="openTab('refcopy')">🔁 Ref Copy</button>
+    <button data-tab="refcopy" onclick="openTab('refcopy')">🔁 Ref/Link</button>
     <button data-tab="lipsync" onclick="openTab('lipsync')">🎤 Lip-Sync</button>
     <button data-tab="output" onclick="openTab('output')">🎬 Output</button>
     <button data-tab="vault" onclick="openTab('vault')">📁 Vault</button>
@@ -489,6 +499,33 @@
       finishOutput(text, "Cinema-Ready Video/Image Prompt", "#GoogleFlow #GoogleGemini #AIVideo #CinematicReels #AIGrowthStudio");
     }
 
+    function generateLinkToPrompt() {
+      const url = document.getElementById("refVideoUrl").value.trim();
+      if (!url) { alert("Pehle koi video link paste karein!"); return; }
+
+      let platform = "Online Video";
+      let aspect = "9:16 vertical, 1080x1920, 30 FPS";
+      if (url.includes("instagram.com")) platform = "Instagram Reel";
+      else if (url.includes("youtube.com/shorts")) platform = "YouTube Shorts";
+      else if (url.includes("youtube.com") || url.includes("youtu.be")) {
+        platform = "YouTube Video";
+        aspect = "16:9 widescreen, 1920x1080, 24 FPS";
+      } else if (url.includes("facebook.com") || url.includes("fb.watch")) platform = "Facebook Reel/Video";
+
+      const text = `[VIDEO-TO-PROMPT REVERSE ENGINEERING | ${platform}]\n` +
+        `Reference Video Link: ${url}\n\n` +
+        `Task for AI (Gemini / AI Studio): Analyze this video closely and generate a complete, frame-by-frame / shot-by-shot recreation prompt so I can recreate the same style, camera work, pacing, lighting, and energy with my own reference photo (@image1).\n\n` +
+        `Include in the output:\n` +
+        `1. Exact scene-by-scene timestamps (0s to end)\n` +
+        `2. Camera angles, lens type & motion for each cut\n` +
+        `3. Lighting, color grading & mood\n` +
+        `4. Subject pose, expression & clothing rules (replace face with @image1)\n` +
+        `5. Format: ${aspect}\n` +
+        `6. Strict negative constraints (no face morphing, no blur, no extra fingers, no watermark).`;
+
+      finishOutput(text, `🔗 ${platform} Reverse-Prompt Ready — Copy & Open Gemini!`, "#VideoToPrompt #AIVideo #GoogleGemini #ReelsClone #AIGrowthStudio");
+    }
+
     function generateRefCopyPrompt() {
       const dur = document.getElementById("refDuration").value;
       const aspect = document.getElementById("refAspect").value;
@@ -560,15 +597,15 @@
     function downloadTxt() {
       const a = document.createElement("a");
       a.href = URL.createObjectURL(new Blob([document.getElementById("resultEditor").value], { type: "text/plain" }));
-      a.download = "ai-growth-studio-v10-prompt.txt";
+      a.download = "ai-growth-studio-v11-prompt.txt";
       a.click();
     }
 
-    function getHistory() { return JSON.parse(localStorage.getItem("ags_v10_history") || "[]"); }
+    function getHistory() { return JSON.parse(localStorage.getItem("ags_v11_history") || "[]"); }
     function saveToHistory(text, isFav, project) {
       let list = getHistory();
       list.unshift({ text, isFav, project, time: new Date().toLocaleTimeString() });
-      localStorage.setItem("ags_v10_history", JSON.stringify(list.slice(0, 25)));
+      localStorage.setItem("ags_v11_history", JSON.stringify(list.slice(0, 25)));
       renderHistory();
     }
     function saveFavorite() {
@@ -579,11 +616,11 @@
       document.getElementById("resultEditor").value = getHistory()[idx].text;
       openTab("output");
     }
-    function clearHistory() { localStorage.removeItem("ags_v10_history"); renderHistory(); }
+    function clearHistory() { localStorage.removeItem("ags_v11_history"); renderHistory(); }
     function exportBackup() {
       const a = document.createElement("a");
       a.href = URL.createObjectURL(new Blob([JSON.stringify(getHistory(), null, 2)], { type: "application/json" }));
-      a.download = "ai-growth-studio-v10-backup.json";
+      a.download = "ai-growth-studio-v11-backup.json";
       a.click();
     }
     function renderHistory() {
