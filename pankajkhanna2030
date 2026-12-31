@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Growth Studio — Image & Video Prompt Builder</title>
+  <style>
+    * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body {
+      margin: 0;
+      padding: 20px;
+      background: #0f172a;
+      color: #f8fafc;
+      display: flex;
+      justify-content: center;
+    }
+    .container {
+      width: 100%;
+      max-width: 720px;
+      background: #1e293b;
+      padding: 24px;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    }
+    h1 { margin: 0 0 6px; font-size: 24px; color: #38bdf8; }
+    p.sub { margin: 0 0 20px; font-size: 14px; color: #94a3b8; }
+    label { display: block; margin: 14px 0 6px; font-size: 14px; font-weight: 600; color: #e2e8f0; }
+    textarea, select, input {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid #334155;
+      background: #0f172a;
+      color: #f8fafc;
+      font-size: 14px;
+    }
+    textarea { min-height: 90px; resize: vertical; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    button {
+      margin-top: 18px;
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 10px;
+      background: #38bdf8;
+      color: #0f172a;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button:hover { background: #7dd3fc; }
+    .btn-copy { background: #22c55e; margin-top: 10px; }
+    .btn-copy:hover { background: #4ade80; }
+    .output-box {
+      margin-top: 20px;
+      padding: 14px;
+      background: #0f172a;
+      border: 1px solid #38bdf8;
+      border-radius: 10px;
+      display: none;
+    }
+    .output-box pre {
+      margin: 0;
+      white-space: pre-wrap;
+      font-size: 14px;
+      line-height: 1.5;
+      color: #f1f5f9;
+    }
+    @media (max-width: 560px) { .row { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>AI Growth Studio</h1>
+    <p class="sub">Generate structured prompts for AI Images & Videos</p>
+
+    <label for="mode">Generation Type</label>
+    <select id="mode">
+      <option value="Video (Image-to-Video / Runway)">AI Video (Image-to-Video / Runway / Kling)</option>
+      <option value="Image (Portrait / Photo)">AI Image (Portrait / Scene)</option>
+    </select>
+
+    <label for="idea">Main Subject & Action</label>
+    <textarea id="idea" placeholder="Example: A man riding a motorcycle on a scenic road, hero entry..."></textarea>
+
+    <div class="row">
+      <div>
+        <label for="style">Visual Style</label>
+        <select id="style">
+          <option value="Cinematic Photorealistic, 8K, ultra-detailed">Cinematic Photorealistic</option>
+          <option value="1990s Retro Bollywood film aesthetic, subtle film grain, warm vintage tones">1990s Retro Bollywood</option>
+          <option value="1/7 scale 3D collectible figurine, studio macro photography">3D Collectible Figurine</option>
+          <option value="Dramatic stormy rooftop VFX, glowing golden energy effects">Stormy VFX / Action</option>
+        </select>
+      </div>
+      <div>
+        <label for="camera">Camera / Motion</label>
+        <select id="camera">
+          <option value="Smooth slow-motion transitioning into dynamic fast motion">Slow-Mo to Fast-Mo</option>
+          <option value="FPV drone tracking shot sweeping dynamically">FPV Drone Shot</option>
+          <option value="Low-angle hero tracking shot, shallow depth of field">Low-Angle Hero Shot</option>
+          <option value="Static 50mm portrait framing, soft bokeh background">50mm Portrait</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="row">
+      <div>
+        <label for="aspect">Aspect Ratio & FPS</label>
+        <select id="aspect">
+          <option value="9:16 vertical, 1080x1920, 30 FPS (Reels/Shorts)">9:16 Vertical (Reels/Shorts)</option>
+          <option value="16:9 widescreen cinematic, 24 FPS">16:9 Widescreen (YouTube)</option>
+          <option value="1:1 square format">1:1 Square</option>
+        </select>
+      </div>
+      <div>
+        <label for="faceLock">Face Identity Lock</label>
+        <select id="faceLock">
+          <option value="Maintain 100% exact facial identity, structure, and features from the uploaded reference image. Do not alter the face.">Strict Face Consistency (ON)</option>
+          <option value="">Off</option>
+        </select>
+      </div>
+    </div>
+
+    <button onclick="generatePrompt()">Generate Prompt</button>
+
+    <div class="output-box" id="outputBox">
+      <pre id="result"></pre>
+      <button class="btn-copy" onclick="copyPrompt()">Copy Prompt</button>
+    </div>
+  </div>
+
+  <script>
+    function generatePrompt() {
+      const mode = document.getElementById("mode").value;
+      const idea = document.getElementById("idea").value.trim() || "A cinematic hero subject in natural dramatic lighting";
+      const style = document.getElementById("style").value;
+      const camera = document.getElementById("camera").value;
+      const aspect = document.getElementById("aspect").value;
+      const faceLock = document.getElementById("faceLock").value;
+
+      let promptText = `[${mode}]\n`;
+      promptText += `Subject & Scene: ${idea}.\n`;
+      promptText += `Style: ${style}.\n`;
+      promptText += `Camera & Motion: ${camera}.\n`;
+      promptText += `Format: ${aspect}.\n`;
+      if (faceLock) promptText += `Identity Constraint: ${faceLock}`;
+
+      document.getElementById("result").textContent = promptText;
+      document.getElementById("outputBox").style.display = "block";
+    }
+
+    function copyPrompt() {
+      const text = document.getElementById("result").textContent;
+      navigator.clipboard.writeText(text);
+      const btn = document.querySelector(".btn-copy");
+      btn.textContent = "Copied!";
+      setTimeout(() => (btn.textContent = "Copy Prompt"), 1500);
+    }
+  </script>
+</body>
+</html>
