@@ -13,19 +13,40 @@
       color: #f8fafc;
       display: flex;
       justify-content: center;
+      min-height: 100vh;
     }
     .container {
       width: 100%;
-      max-width: 720px;
+      max-width: 760px;
       background: #1e293b;
       padding: 24px;
       border-radius: 16px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+      box-shadow: 0 12px 35px rgba(0,0,0,0.45);
+      align-self: flex-start;
     }
-    h1 { margin: 0 0 6px; font-size: 24px; color: #38bdf8; }
-    p.sub { margin: 0 0 20px; font-size: 14px; color: #94a3b8; }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 6px;
+    }
+    h1 { margin: 0; font-size: 24px; color: #38bdf8; }
+    .lang-btn {
+      width: auto;
+      margin: 0;
+      padding: 6px 14px;
+      font-size: 13px;
+      background: #334155;
+      color: #f8fafc;
+      border: 1px solid #475569;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .lang-btn:hover { background: #475569; }
+    p.sub { margin: 0 0 18px; font-size: 14px; color: #94a3b8; }
     label { display: block; margin: 14px 0 6px; font-size: 14px; font-weight: 600; color: #e2e8f0; }
-    textarea, select, input {
+    textarea, select {
       width: 100%;
       padding: 12px;
       border-radius: 10px;
@@ -36,8 +57,8 @@
     }
     textarea { min-height: 90px; resize: vertical; }
     .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    button {
-      margin-top: 18px;
+    .btn-primary {
+      margin-top: 20px;
       width: 100%;
       padding: 13px;
       border: none;
@@ -48,12 +69,23 @@
       font-weight: 700;
       cursor: pointer;
     }
-    button:hover { background: #7dd3fc; }
-    .btn-copy { background: #22c55e; margin-top: 10px; }
+    .btn-primary:hover { background: #7dd3fc; }
+    .btn-copy {
+      margin-top: 10px;
+      width: 100%;
+      padding: 11px;
+      border: none;
+      border-radius: 10px;
+      background: #22c55e;
+      color: #0f172a;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
     .btn-copy:hover { background: #4ade80; }
     .output-box {
       margin-top: 20px;
-      padding: 14px;
+      padding: 16px;
       background: #0f172a;
       border: 1px solid #38bdf8;
       border-radius: 10px;
@@ -63,39 +95,47 @@
       margin: 0;
       white-space: pre-wrap;
       font-size: 14px;
-      line-height: 1.5;
+      line-height: 1.55;
       color: #f1f5f9;
     }
-    @media (max-width: 560px) { .row { grid-template-columns: 1fr; } }
+    @media (max-width: 560px) {
+      .row { grid-template-columns: 1fr; }
+      .header { flex-direction: column; align-items: flex-start; }
+    }
   </style>
 </head>
 <body>
   <div class="container">
-    <h1>AI Growth Studio</h1>
-    <p class="sub">Generate structured prompts for AI Images & Videos</p>
+    <div class="header">
+      <h1 id="title">AI Growth Studio</h1>
+      <button class="lang-btn" onclick="toggleLang()" id="langBtn">हिंदी में देखें</button>
+    </div>
+    <p class="sub" id="subtitle">Generate structured prompts for AI Images & Videos</p>
 
-    <label for="mode">Generation Type</label>
+    <label for="mode" id="lblMode">Generation Type</label>
     <select id="mode">
-      <option value="Video (Image-to-Video / Runway)">AI Video (Image-to-Video / Runway / Kling)</option>
-      <option value="Image (Portrait / Photo)">AI Image (Portrait / Scene)</option>
+      <option value="Video (Image-to-Video / Runway / Kling)">AI Video (Image-to-Video / Runway / Kling)</option>
+      <option value="Image (Portrait / Scene)">AI Image (Portrait / Scene)</option>
     </select>
 
-    <label for="idea">Main Subject & Action</label>
+    <label for="idea" id="lblIdea">Main Subject & Action</label>
     <textarea id="idea" placeholder="Example: A man riding a motorcycle on a scenic road, hero entry..."></textarea>
 
     <div class="row">
       <div>
-        <label for="style">Visual Style</label>
+        <label for="style" id="lblStyle">Visual Style</label>
         <select id="style">
           <option value="Cinematic Photorealistic, 8K, ultra-detailed">Cinematic Photorealistic</option>
+          <option value="Ultra-realistic 4K Indian family blessing scene, traditional Pranam gesture, warm emotional atmosphere">Indian Family Blessing (Pranam)</option>
           <option value="1990s Retro Bollywood film aesthetic, subtle film grain, warm vintage tones">1990s Retro Bollywood</option>
           <option value="1/7 scale 3D collectible figurine, studio macro photography">3D Collectible Figurine</option>
           <option value="Dramatic stormy rooftop VFX, glowing golden energy effects">Stormy VFX / Action</option>
         </select>
       </div>
       <div>
-        <label for="camera">Camera / Motion</label>
+        <label for="camera" id="lblCamera">Camera / Motion</label>
         <select id="camera">
+          <option value="Medium-wide shot smoothly zooming in, natural cinematic movement">Medium-Wide Zoom In</option>
           <option value="Smooth slow-motion transitioning into dynamic fast motion">Slow-Mo to Fast-Mo</option>
           <option value="FPV drone tracking shot sweeping dynamically">FPV Drone Shot</option>
           <option value="Low-angle hero tracking shot, shallow depth of field">Low-Angle Hero Shot</option>
@@ -106,45 +146,123 @@
 
     <div class="row">
       <div>
-        <label for="aspect">Aspect Ratio & FPS</label>
+        <label for="lighting" id="lblLighting">Lighting</label>
+        <select id="lighting">
+          <option value="Warm indoor golden lighting, soft natural shadows">Warm Indoor / Golden</option>
+          <option value="Dramatic moody rim lighting, high contrast cinema look">Dramatic Moody</option>
+          <option value="Soft bright daylight, clean natural skin tones">Bright Natural Daylight</option>
+          <option value="Neon cyberpunk night glow, reflective wet surfaces">Neon Night Glow</option>
+        </select>
+      </div>
+      <div>
+        <label for="aspect" id="lblAspect">Aspect Ratio & FPS</label>
         <select id="aspect">
           <option value="9:16 vertical, 1080x1920, 30 FPS (Reels/Shorts)">9:16 Vertical (Reels/Shorts)</option>
           <option value="16:9 widescreen cinematic, 24 FPS">16:9 Widescreen (YouTube)</option>
           <option value="1:1 square format">1:1 Square</option>
         </select>
       </div>
+    </div>
+
+    <div class="row">
       <div>
-        <label for="faceLock">Face Identity Lock</label>
+        <label for="faceLock" id="lblFace">Face Identity Lock</label>
         <select id="faceLock">
-          <option value="Maintain 100% exact facial identity, structure, and features from the uploaded reference image. Do not alter the face.">Strict Face Consistency (ON)</option>
+          <option value="Maintain exact facial identity, structure, and features from the uploaded reference image. Do not alter the face.">Strict Face Consistency (ON)</option>
+          <option value="">Off</option>
+        </select>
+      </div>
+      <div>
+        <label for="negative" id="lblNeg">Negative Prompt (Quality Guard)</label>
+        <select id="negative">
+          <option value="No blurry face, no distorted hands or extra fingers, no watermark, no text overlay, no cartoon artifacts, no sudden face morphing.">ON (Clean & Realistic)</option>
           <option value="">Off</option>
         </select>
       </div>
     </div>
 
-    <button onclick="generatePrompt()">Generate Prompt</button>
+    <button class="btn-primary" onclick="generatePrompt()" id="genBtn">Generate Prompt</button>
 
     <div class="output-box" id="outputBox">
       <pre id="result"></pre>
-      <button class="btn-copy" onclick="copyPrompt()">Copy Prompt</button>
+      <button class="btn-copy" onclick="copyPrompt()" id="copyBtn">Copy Prompt</button>
     </div>
   </div>
 
   <script>
+    let currentLang = "en";
+
+    const translations = {
+      en: {
+        langBtn: "हिंदी में देखें",
+        subtitle: "Generate structured prompts for AI Images & Videos",
+        lblMode: "Generation Type",
+        lblIdea: "Main Subject & Action",
+        placeholder: "Example: A man riding a motorcycle on a scenic road, hero entry...",
+        lblStyle: "Visual Style",
+        lblCamera: "Camera / Motion",
+        lblLighting: "Lighting",
+        lblAspect: "Aspect Ratio & FPS",
+        lblFace: "Face Identity Lock",
+        lblNeg: "Negative Prompt (Quality Guard)",
+        genBtn: "Generate Prompt",
+        copyBtn: "Copy Prompt",
+        copied: "Copied!"
+      },
+      hi: {
+        langBtn: "Switch to English",
+        subtitle: "AI इमेज और वीडियो के लिए परफेक्ट प्रॉम्प्ट बनाएँ",
+        lblMode: "जेनरेशन का प्रकार",
+        lblIdea: "मुख्य विषय और एक्शन (Subject & Action)",
+        placeholder: "उदाहरण: एक व्यक्ति सड़क पर बाइक चला रहा है, हीरो एंट्री...",
+        lblStyle: "विज़ुअल स्टाइल",
+        lblCamera: "कैमरा / मोशन",
+        lblLighting: "लाइटिंग",
+        lblAspect: "आस्पेक्ट रेशियो और FPS",
+        lblFace: "फेस आइडेंटिटी लॉक",
+        lblNeg: "नेगेटिव प्रॉम्प्ट (क्वालिटी गार्ड)",
+        genBtn: "प्रॉम्प्ट बनाएँ",
+        copyBtn: "प्रॉम्प्ट कॉपी करें",
+        copied: "कॉपी हो गया!"
+      }
+    };
+
+    function toggleLang() {
+      currentLang = currentLang === "en" ? "hi" : "en";
+      const t = translations[currentLang];
+      document.getElementById("langBtn").textContent = t.langBtn;
+      document.getElementById("subtitle").textContent = t.subtitle;
+      document.getElementById("lblMode").textContent = t.lblMode;
+      document.getElementById("lblIdea").textContent = t.lblIdea;
+      document.getElementById("idea").placeholder = t.placeholder;
+      document.getElementById("lblStyle").textContent = t.lblStyle;
+      document.getElementById("lblCamera").textContent = t.lblCamera;
+      document.getElementById("lblLighting").textContent = t.lblLighting;
+      document.getElementById("lblAspect").textContent = t.lblAspect;
+      document.getElementById("lblFace").textContent = t.lblFace;
+      document.getElementById("lblNeg").textContent = t.lblNeg;
+      document.getElementById("genBtn").textContent = t.genBtn;
+      document.getElementById("copyBtn").textContent = t.copyBtn;
+    }
+
     function generatePrompt() {
       const mode = document.getElementById("mode").value;
       const idea = document.getElementById("idea").value.trim() || "A cinematic hero subject in natural dramatic lighting";
       const style = document.getElementById("style").value;
       const camera = document.getElementById("camera").value;
+      const lighting = document.getElementById("lighting").value;
       const aspect = document.getElementById("aspect").value;
       const faceLock = document.getElementById("faceLock").value;
+      const negative = document.getElementById("negative").value;
 
       let promptText = `[${mode}]\n`;
       promptText += `Subject & Scene: ${idea}.\n`;
       promptText += `Style: ${style}.\n`;
+      promptText += `Lighting: ${lighting}.\n`;
       promptText += `Camera & Motion: ${camera}.\n`;
       promptText += `Format: ${aspect}.\n`;
-      if (faceLock) promptText += `Identity Constraint: ${faceLock}`;
+      if (faceLock) promptText += `Identity Constraint: ${faceLock}\n`;
+      if (negative) promptText += `Negative Constraints: ${negative}`;
 
       document.getElementById("result").textContent = promptText;
       document.getElementById("outputBox").style.display = "block";
@@ -153,9 +271,9 @@
     function copyPrompt() {
       const text = document.getElementById("result").textContent;
       navigator.clipboard.writeText(text);
-      const btn = document.querySelector(".btn-copy");
-      btn.textContent = "Copied!";
-      setTimeout(() => (btn.textContent = "Copy Prompt"), 1500);
+      const btn = document.getElementById("copyBtn");
+      btn.textContent = translations[currentLang].copied;
+      setTimeout(() => (btn.textContent = translations[currentLang].copyBtn), 1500);
     }
   </script>
 </body>
